@@ -243,7 +243,7 @@ h1{margin:0;font-family:'Jua',sans-serif;font-weight:400}
   </div>
   <div id="stage"><canvas id="cv"></canvas></div>
   <div class="playfoot">
-    <p class="sub" style="margin:0 0 4px">꾹 누르고, 쭉 당기고, 톡톡 쳐 보세요</p>
+    <p class="sub" id="playHint" style="margin:0 0 4px">꾹 누르고, 쭉 당기고, 톡톡 쳐 보세요</p>
     <span class="sub" style="font-size:14px">만진 횟수 </span><b id="touchCount">0</b>
   </div>
 </section>
@@ -264,21 +264,27 @@ h1{margin:0;font-family:'Jua',sans-serif;font-weight:400}
 /* ---------- 데이터 ---------- */
 const KINDS = {
   rabbit: { name:'딸기 토끼볼', color:'#FF9EBB', dark:'#E0628A', light:'#FFE3EC', stars:1, tex:'jelly', texName:'말랑 젤리',
-    desc:'딸기밭에서 낮잠 자는 걸 좋아해요.<br>투명한 젤리처럼 말랑말랑 흔들려요.', words:['말랑!','몰랑~','뽀용!'],
-    phys:{k:.10, damp:.885, couple:.22, dent:.45, squash:.24, pull:.45, stretch:.38, kc:.10, dc:.82, tap:1.0, pitch:1.0} },
-  chick: { name:'레몬 병아리볼', color:'#FFD966', dark:'#E0A800', light:'#FFF4CC', stars:1, tex:'gloss', texName:'탱글 고무공',
-    desc:'삐약! 통통 튀는 걸 제일 좋아해요.<br>반들반들 탱글탱글한 고무공 같아요.', words:['탱!','통통!','삐약!'],
-    phys:{k:.24, damp:.83, couple:.16, dent:.28, squash:.16, pull:.30, stretch:.22, kc:.20, dc:.78, tap:1.3, pitch:1.35} },
+    desc:'딸기밭에서 낮잠 자는 걸 좋아해요.<br>투명한 젤리라서 톡 치면 오래오래 출렁여요.', words:['말랑!','몰랑~','뽀용!'],
+    hint:'톡 치면 탱글탱글 오래 출렁여요',
+    phys:{k:.055, damp:.945, couple:.16, dent:.42, squash:.24, pull:.45, stretch:.4, kc:.07, dc:.9, tap:1.2, pitch:1} },
+  chick: { name:'레몬 병아리볼', color:'#FFD966', dark:'#E0A800', light:'#FFF4CC', stars:1, tex:'rubber', texName:'통통 고무공',
+    desc:'삐약! 통통 튀는 걸 제일 좋아해요.<br>단단한 고무공이라 놓으면 높이 튀어 올라요.', words:['통!','퐁!','삐약!'],
+    hint:'톡 치거나 꾹 눌렀다 놓으면 통통 튀어요',
+    phys:{k:.3, damp:.74, couple:.12, dent:.16, squash:.13, pull:.25, stretch:.12, kc:.18, dc:.78, tap:1, pitch:1.35} },
   cat: { name:'민트 고양이볼', color:'#8EDDC4', dark:'#3FB394', light:'#E1F7EF', stars:2, tex:'mochi', texName:'쫀득 모찌',
-    desc:'느긋하게 늘어지는 걸 좋아하는 고양이.<br>쭉 당기면 쫀득하게 늘어나요.', words:['쫀득~','쭈욱~','냐옹'],
-    phys:{k:.045, damp:.90, couple:.30, dent:.40, squash:.26, pull:.70, stretch:.75, kc:.05, dc:.86, tap:.7, pitch:.8} },
-  bear: { name:'소다 곰돌이볼', color:'#8CCBF5', dark:'#4A9FD9', light:'#E0F0FC', stars:2, tex:'fluffy', texName:'폭신 마시멜로',
-    desc:'톡 쏘는 소다를 좋아하는 곰돌이.<br>구름처럼 폭신폭신 푹 꺼져요.', words:['폭신~','푹!','포근'],
-    phys:{k:.065, damp:.84, couple:.26, dent:.60, squash:.30, pull:.35, stretch:.30, kc:.09, dc:.80, tap:.8, pitch:.9} },
-  unicorn: { name:'라벤더 유니콘볼', color:'#C7A8F0', dark:'#9C7BD6', light:'#EFE5FF', stars:3, tex:'glitter', texName:'반짝 슬라임',
-    desc:'무지개 구름 위에 사는 수줍은 친구.<br>반짝이는 뿔로 소원을 들어줘요.', words:['반짝!','찰랑~','뾰로롱'],
-    phys:{k:.08, damp:.895, couple:.24, dent:.48, squash:.26, pull:.55, stretch:.50, kc:.08, dc:.84, tap:1.0, pitch:1.15} }
+    desc:'느긋하게 늘어지는 걸 좋아하는 고양이.<br>쭉 당기면 쫀득하게 늘어나고, 누른 자국이 천천히 돌아와요.', words:['쫀득~','쭈욱~','찰떡!'],
+    hint:'쭉 당기면 늘어나고, 꾹 누른 자국이 남아요',
+    phys:{k:.06, damp:.78, couple:.3, dent:.5, squash:.22, pull:.18, stretch:.3, kc:.06, dc:.8, tap:.5, pitch:.8, mem:.07, recover:.005, strand:2.3, sigma:.32} },
+  bear: { name:'소다 곰돌이볼', color:'#8CCBF5', dark:'#4A9FD9', light:'#E0F0FC', stars:2, tex:'crunch', texName:'와삭 크런치',
+    desc:'톡 쏘는 소다 설탕을 잔뜩 묻힌 곰돌이.<br>꾹 누르면 와삭와삭 거칠게 부서져요.', words:['와삭!','바사삭','와그작'],
+    hint:'꾹 누르면 부서져요. 가만히 두면 다시 뭉쳐요',
+    phys:{k:.35, damp:.55, couple:.08, dent:.1, squash:.05, pull:.1, stretch:.06, kc:.2, dc:.7, tap:.3, pitch:1, regen:.0012} },
+  unicorn: { name:'라벤더 유니콘볼', color:'#C7A8F0', dark:'#9C7BD6', light:'#EFE5FF', stars:3, tex:'slime', texName:'주르륵 슬라임',
+    desc:'무지개 구름 위에 사는 수줍은 친구.<br>반짝이 슬라임이라 쭉 당기면 주르륵 흘러내려요.', words:['주르륵','찌익~','뾰로롱'],
+    hint:'쭉 당기면 늘어지다 뚝뚝 흘러내려요',
+    phys:{k:.03, damp:.9, couple:.35, dent:.55, squash:.3, pull:.35, stretch:.45, kc:.05, dc:.86, tap:.8, pitch:1.15, sag:.13, strand:2.0, sigma:.17} }
 };
+
 const ORDER = ['rabbit','chick','cat','bear','unicorn'];
 const WEIGHTS = { rabbit:30, chick:30, cat:15, bear:15, unicorn:10 };
 
@@ -316,10 +322,15 @@ function buzz(ms) { if (navigator.vibrate) try { navigator.vibrate(ms); } catch(
 
 /* ---------- 소리 ---------- */
 const Snd = {
-  ctx: null,
+  ctx: null, nb: null,
   ensure() {
     if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); }
     if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  },
+  env(g, t, vol, dur) {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   },
   tone(f0, f1, dur, type, vol, delay) {
     if (!S.sound || !this.ctx) return;
@@ -328,19 +339,58 @@ const Snd = {
     o.type = type || 'sine';
     o.frequency.setValueAtTime(f0, t);
     o.frequency.exponentialRampToValueAtTime(f1, t + dur);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    this.env(g, t, vol, dur);
     o.connect(g).connect(this.ctx.destination);
     o.start(t); o.stop(t + dur + 0.05);
   },
-  squish(p) { this.tone(240 * p, 120 * p, .16, 'sine', .2); },
+  noise(dur, type, f0, f1, vol, delay, q) {
+    if (!S.sound || !this.ctx) return;
+    const ctx = this.ctx, t = ctx.currentTime + (delay || 0);
+    if (!this.nb) {
+      const len = ctx.sampleRate;
+      this.nb = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = this.nb.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const src = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = this.nb;
+    fl.type = type; fl.Q.value = q || 1;
+    fl.frequency.setValueAtTime(f0, t);
+    fl.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    this.env(g, t, vol, dur);
+    src.connect(fl).connect(g).connect(ctx.destination);
+    src.start(t, Math.random() * 0.5); src.stop(t + dur + 0.05);
+  },
+  wobble(p, s) {
+    if (!S.sound || !this.ctx) return;
+    const ctx = this.ctx, t = ctx.currentTime;
+    const o = ctx.createOscillator(), l = ctx.createOscillator(), lg = ctx.createGain(), g = ctx.createGain();
+    l.frequency.value = 12; lg.gain.value = 45 * p;
+    l.connect(lg).connect(o.frequency);
+    o.frequency.setValueAtTime(190 * p, t);
+    o.frequency.exponentialRampToValueAtTime(380 * p, t + .45);
+    this.env(g, t, .2 * Math.min(1, s), .5);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); l.start(t); o.stop(t + .55); l.stop(t + .55);
+  },
   boing(p, s) { s = Math.min(1, .4 + s); this.tone(160 * p, 520 * p, .11, 'sine', .22 * s); this.tone(520 * p, 300 * p, .25, 'sine', .14 * s, .1); },
-  pok(p) { this.tone(720 * p, 300 * p, .07, 'triangle', .18); },
+  pok(p, v) { this.tone(720 * p, 300 * p, .07, 'triangle', .18 * (v || 1)); },
+  crunch(power) {
+    const n = 3 + Math.round(power * 4);
+    for (let i = 0; i < n; i++) this.noise(.02 + Math.random() * .03, 'bandpass', 2200 + Math.random() * 2800, 1500 + Math.random() * 900, .3 * (.5 + power * .5), i * .028 + Math.random() * .02, 1.4);
+    this.noise(.09, 'lowpass', 600, 200, .14 * power);
+  },
+  squelch(s) { this.noise(.26, 'lowpass', 1500, 220, .25 * s, 0, 5); this.tone(110, 65, .22, 'sine', .12 * s); },
+  bloop(p) { this.tone(260 * p, 760 * p, .09, 'sine', .18); },
+  stretch() { this.noise(.13, 'bandpass', 500, 1000, .1, 0, 4); },
+  snap() { this.noise(.05, 'bandpass', 1600, 900, .28, 0, 2); this.tone(520, 170, .13, 'triangle', .16); },
+  thud() { this.tone(160, 80, .13, 'sine', .25); this.noise(.07, 'lowpass', 400, 150, .16); },
+  drip() { this.tone(900, 1600, .05, 'sine', .06); },
   click() { this.tone(900, 600, .05, 'square', .05); },
   crack(i) { this.tone(500 + i * 120, 260, .09, 'triangle', .16); },
   fanfare(rare) { const n = rare ? [523, 659, 784, 1047, 1319] : [523, 659, 784, 1047]; n.forEach((f, i) => this.tone(f, f * 1.01, .22, 'triangle', .14, i * .09)); }
 };
+
 document.addEventListener('pointerdown', () => Snd.ensure(), { passive: true });
 
 /* ---------- 화면 전환 ---------- */
@@ -505,6 +555,7 @@ function openPlay(kind, from) {
   $('#play').style.background = k.light;
   $('#playName').textContent = k.name;
   $('#playTex').textContent = k.texName + ' 질감';
+  $('#playHint').textContent = k.hint;
   $('#playStars').textContent = '★'.repeat(k.stars) + (k.stars === 3 ? ' 레어' : '');
   $('#touchCount').textContent = S.touches[kind] || 0;
   Play.setKind(kind);
@@ -526,10 +577,10 @@ const TAU = Math.PI * 2;
 const angDiff = (a, b) => { let d = (a - b) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; };
 
 const Play = {
-  N: 48, r: [], rv: [], tg: [], ang: [],
+  N: 72, r: [], rv: [], tg: [], ang: [], rest: [], dmg: [], rough: [], cracks: [],
   c: { x: 0, y: 0, vx: 0, vy: 0 }, home: { x: 0, y: 0 }, R: 100, P: 0,
   ptr: null, parts: [], deco: [], t: 0, kind: 'rabbit', raf: 0, w: 0, h: 0, dpr: 1,
-  blinkAt: 2, lastSquish: 0,
+  blinkAt: 2, lastMoveFx: 0, lastBreak: 0, lastDrip: 0, nextDrip: 3,
   init() {
     this.cv = $('#cv'); this.ctx = this.cv.getContext('2d');
     for (let i = 0; i < this.N; i++) this.ang[i] = i / this.N * TAU;
@@ -540,13 +591,20 @@ const Play = {
     cv.addEventListener('pointercancel', e => this.up(e));
     window.addEventListener('resize', () => { if (this.raf) this.resize(); });
   },
+  get K() { return KINDS[this.kind]; },
   setKind(kind) {
     this.kind = kind;
+    const k = KINDS[kind], tex = k.tex;
     this.deco = [];
-    const n = { jelly: 7, gloss: 0, mochi: 46, fluffy: 30, glitter: 26 }[KINDS[kind].tex];
-    for (let i = 0; i < n; i++) this.deco.push({ rho: Math.sqrt(Math.random()) * 0.82, a: Math.random() * TAU, s: 0.5 + Math.random(), ph: Math.random() * TAU,
-      col: ['#FFFFFF', '#FFE066', '#FF9EBB', '#8EDDC4', '#8CCBF5'][i % 5] });
-    this.parts = []; this.ptr = null; this.P = 0;
+    const n = { jelly: 9, rubber: 0, mochi: 55, crunch: 150, slime: 30 }[tex];
+    for (let i = 0; i < n; i++) this.deco.push({
+      rho: Math.sqrt(Math.random()) * .88, a: Math.random() * TAU, s: .5 + Math.random(), ph: Math.random() * TAU,
+      col: tex === 'crunch' ? (i % 3 === 0 ? rgba(k.dark, .55) : 'rgba(255,255,255,.8)') : ['#FFFFFF', '#FFE066', '#FF9EBB', '#8EDDC4', '#8CCBF5'][i % 5]
+    });
+    const raw = [];
+    for (let i = 0; i < this.N; i++) raw[i] = tex === 'crunch' ? (Math.random() - .5) * .09 : 0;
+    for (let i = 0; i < this.N; i++) this.rough[i] = (raw[(i + this.N - 1) % this.N] + raw[i] * 2 + raw[(i + 1) % this.N]) / 4 + (tex === 'crunch' ? (Math.random() - .5) * .03 : 0);
+    this.parts = []; this.cracks = []; this.ptr = null; this.P = 0;
   },
   resize() {
     const r = this.cv.getBoundingClientRect();
@@ -558,13 +616,14 @@ const Play = {
   },
   reset() {
     this.c = { x: this.home.x, y: this.home.y - this.R * 0.6, vx: 0, vy: 0 };
-    for (let i = 0; i < this.N; i++) { this.r[i] = this.R * 0.7; this.rv[i] = 0; }
+    for (let i = 0; i < this.N; i++) { this.r[i] = this.R * 0.7; this.rv[i] = 0; this.rest[i] = this.R; this.dmg[i] = 0; }
   },
   start() {
     this.resize(); this.reset();
     if (!this.raf) { this.last = performance.now(); this.acc = 0; this.raf = requestAnimationFrame(t => this.loop(t)); }
   },
   stop() { if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0; this.ptr = null; },
+  floorY() { return this.home.y + this.R * 1.08; },
   radiusAt(a) {
     a = ((a % TAU) + TAU) % TAU;
     const f = a / TAU * this.N, i = Math.floor(f) % this.N, j = (i + 1) % this.N, t = f - Math.floor(f);
@@ -573,14 +632,19 @@ const Play = {
   pointAt(a, s) { const rr = this.radiusAt(a) * (s || 1); return { x: this.c.x + rr * Math.cos(a), y: this.c.y + rr * Math.sin(a) }; },
   local(rho, a) { return this.pointAt(a, rho); },
   pos(e) { const r = this.cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; },
+
   down(e) {
     const p = this.pos(e);
     const d = Math.hypot(p.x - this.c.x, p.y - this.c.y);
     if (d > this.R * 1.45) return;
     this.cv.setPointerCapture(e.pointerId);
-    this.ptr = { id: e.pointerId, x: p.x, y: p.y, sx: p.x, sy: p.y, t0: performance.now(), moved: 0 };
-    const ph = KINDS[this.kind].phys;
-    Snd.squish(ph.pitch); buzz(10);
+    this.ptr = { id: e.pointerId, x: p.x, y: p.y, sx: p.x, sy: p.y, t0: performance.now(), moved: 0, pd: d, th: Math.atan2(p.y - this.c.y, p.x - this.c.x) };
+    const ph = this.K.phys, tex = this.K.tex;
+    if (tex === 'jelly') { Snd.tone(240, 140, .16, 'sine', .2); buzz(10); }
+    if (tex === 'rubber') { Snd.tone(330 * ph.pitch, 220 * ph.pitch, .06, 'triangle', .18); buzz(8); }
+    if (tex === 'mochi') { Snd.noise(.22, 'lowpass', 700, 180, .25); Snd.tone(140, 95, .2, 'sine', .18); buzz(25); }
+    if (tex === 'crunch') { this.breakAt(this.ptr.th, 1); this.lastBreak = this.t; }
+    if (tex === 'slime') { Snd.squelch(.8); buzz(30); }
     this.count();
   },
   move(e) {
@@ -588,25 +652,50 @@ const Play = {
     const p = this.pos(e);
     this.ptr.moved = Math.max(this.ptr.moved, Math.hypot(p.x - this.ptr.sx, p.y - this.ptr.sy));
     this.ptr.x = p.x; this.ptr.y = p.y;
-    const now = performance.now();
-    if (this.ptr.moved > 30 && now - this.lastSquish > 140) { this.lastSquish = now; Snd.tone(200 * KINDS[this.kind].phys.pitch, 150, .08, 'sine', .07); }
+    const now = performance.now(), tex = this.K.tex;
+    if (this.ptr.moved > 24 && now - this.lastMoveFx > 150) {
+      this.lastMoveFx = now;
+      if (tex === 'mochi') Snd.stretch();
+      else if (tex === 'slime') Snd.squelch(.35);
+      else if (tex === 'jelly') Snd.tone(220, 170, .08, 'sine', .07);
+    }
   },
   up(e) {
     if (!this.ptr || e.pointerId !== this.ptr.id) return;
-    const p = this.ptr, ph = KINDS[this.kind].phys, dt = performance.now() - p.t0;
-    const th = Math.atan2(p.y - this.c.y, p.x - this.c.x);
-    if (dt < 200 && p.moved < 10) {
-      for (let i = 0; i < this.N; i++) {
-        const g = Math.exp(-(angDiff(this.ang[i], th) ** 2) / (2 * 0.5 * 0.5));
-        this.rv[i] += (-g * 0.16 + (1 - g) * 0.035) * this.R * ph.tap;
+    const p = this.ptr, K = this.K, ph = K.phys, tex = K.tex, dt = performance.now() - p.t0, th = p.th, R = this.R;
+    const isTap = dt < 200 && p.moved < 10;
+    const g = i => Math.exp(-(angDiff(this.ang[i], th) ** 2) / (2 * 0.5 * 0.5));
+    if (isTap) {
+      if (tex === 'jelly') {
+        for (let i = 0; i < this.N; i++) this.rv[i] += (-g(i) * .14 + Math.sin(3 * this.ang[i] + this.t) * .05) * R;
+        Snd.wobble(ph.pitch, .7); this.pop(2);
+      } else if (tex === 'rubber') {
+        for (let i = 0; i < this.N; i++) this.rv[i] += -g(i) * .06 * R;
+        this.c.vy = -R * .17; this.c.vx += Math.cos(th) * -R * .02;
+        Snd.pok(ph.pitch); this.pop(2);
+      } else if (tex === 'mochi') {
+        for (let i = 0; i < this.N; i++) this.rv[i] += -g(i) * .05 * R;
+        Snd.thud(); this.pop(1);
+      } else if (tex === 'crunch') {
+        this.breakAt(th, 1.6);
+      } else if (tex === 'slime') {
+        for (let i = 0; i < this.N; i++) this.rv[i] += (-g(i) * .12 + .02) * R;
+        Snd.bloop(ph.pitch); this.spawnDrip(this.pointAt(Math.PI / 2, .96), .05); this.pop(1);
       }
-      this.c.vy -= this.R * 0.02 * ph.tap;
-      Snd.pok(ph.pitch);
-      this.pop(1);
     } else {
-      const s = Math.min(1, p.moved / this.R);
-      Snd.boing(ph.pitch, this.P * 0.5 + s); buzz(25);
-      this.pop(2 + Math.round(s * 4));
+      const s = Math.min(1, p.moved / R);
+      if (tex === 'jelly') { Snd.wobble(ph.pitch, this.P * .6 + s); buzz([10, 40, 10]); this.pop(2 + Math.round(s * 3)); }
+      if (tex === 'rubber') { this.c.vy = -R * (.06 + .17 * this.P + .05 * s); Snd.boing(ph.pitch, this.P * .5 + s); buzz(15); this.pop(2); }
+      if (tex === 'mochi') {
+        if (p.pd > R * 1.05) { Snd.snap(); buzz(30); this.pop(3); } else { Snd.tone(150, 110, .15, 'sine', .15); this.pop(1); }
+      }
+      if (tex === 'crunch') { Snd.crunch(.4); this.pop(0); }
+      if (tex === 'slime') {
+        Snd.squelch(1); Snd.bloop(ph.pitch * .8); buzz(40);
+        const tip = this.pointAt(th, .95);
+        if (p.pd > R) { this.spawnDrip(tip, .07); this.spawnDrip(this.pointAt(Math.PI / 2, .95), .05); }
+        this.pop(2);
+      }
     }
     this.ptr = null;
   },
@@ -615,24 +704,49 @@ const Play = {
     $('#touchCount').textContent = S.touches[this.kind];
     if (S.touches[this.kind] % 10 === 0) save();
   },
-  pop(n) {
-    const k = KINDS[this.kind];
-    for (let i = 0; i < n; i++) {
-      const a = -Math.PI / 2 + (Math.random() - .5) * 1.8;
-      const sp = 3 + Math.random() * 3;
+  breakAt(th, power) {
+    const R = this.R, K = this.K;
+    for (let i = 0; i < this.N; i++) {
+      const g = Math.exp(-(angDiff(this.ang[i], th) ** 2) / (2 * .28 * .28));
+      this.dmg[i] = Math.min(.5, this.dmg[i] + power * .07 * g);
+    }
+    const pt = this.pointAt(th);
+    const n = Math.round(3 + power * 5);
+    for (let j = 0; j < n; j++) {
+      const a = th + (Math.random() - .5) * 1.2, sp = (1 + Math.random() * 3) * R / 100;
+      const shape = []; for (let v = 0; v < 6; v++) shape.push(.55 + Math.random() * .45);
+      this.parts.push({ type: 'crumb', x: pt.x, y: pt.y, vx: Math.cos(a) * sp + (Math.random() - .5) * 2, vy: Math.sin(a) * sp - Math.random() * 2,
+        s: R * (.035 + Math.random() * .06), rot: Math.random() * TAU, vr: (Math.random() - .5) * .3,
+        col: [K.color, K.dark, '#FFFFFF', K.color][j % 4], life: 1, rest: false, shape });
+    }
+    const pts = []; let a = th, rho = .99;
+    for (let s = 0; s < 5; s++) { pts.push([rho, a]); rho -= .09 + Math.random() * .07; a += (Math.random() - .5) * .22; }
+    if (Math.random() < .6) { const b = pts[2]; pts.push(null, [b[0], b[1]], [b[0] - .12, b[1] + (Math.random() < .5 ? -.2 : .2)]); }
+    this.cracks.push({ pts, life: 1 });
+    if (this.cracks.length > 9) this.cracks.shift();
+    if (this.parts.length > 180) this.parts.splice(0, this.parts.length - 180);
+    Snd.crunch(Math.min(1, power)); buzz([6, 25, 6, 25, 6]);
+    if (power > 1 || Math.random() < .15) this.pop(0, true);
+  },
+  spawnDrip(pt, size) {
+    this.parts.push({ type: 'drip', x: pt.x, y: pt.y, vy: .5, r: this.R * size, life: 1 });
+  },
+  pop(n, wordOnly) {
+    const k = this.K;
+    for (let i = 0; i < n && !wordOnly; i++) {
+      const a = -Math.PI / 2 + (Math.random() - .5) * 1.8, sp = 3 + Math.random() * 3;
       this.parts.push({ x: this.c.x + Math.cos(a) * this.R * .8, y: this.c.y + Math.sin(a) * this.R * .8, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
         life: 1, type: Math.random() < .5 ? 'heart' : 'star', col: [k.dark, '#FFC94D', '#FF6F91'][i % 3], s: 6 + Math.random() * 6, rot: Math.random() * TAU });
     }
-    if (n > 1 || Math.random() < .35) {
+    if (wordOnly || n > 1 || Math.random() < .35) {
       this.parts.push({ x: this.c.x + (Math.random() - .5) * this.R, y: this.c.y - this.R * 1.25, vx: 0, vy: -1.2, life: 1, type: 'word',
         text: k.words[Math.floor(Math.random() * k.words.length)], col: k.dark, s: 0, rot: (Math.random() - .5) * .3 });
     }
-    if (this.parts.length > 60) this.parts.splice(0, this.parts.length - 60);
   },
   step() {
-    const ph = KINDS[this.kind].phys, N = this.N, R = this.R, p = this.ptr, c = this.c;
+    const K = this.K, ph = K.phys, tex = K.tex, N = this.N, R = this.R, p = this.ptr, c = this.c;
     this.P += ((p ? 1 : 0) - this.P) * (p ? 0.16 : 0.3);
-    let tx = this.home.x, ty = this.home.y, dx = 0, dy = 0, th = 0, td = 0;
+    let tx = this.home.x, ty = this.home.y, dx = 0, dy = 0, th = 0, td = 0, pd = 0;
     if (p) {
       dx = p.x - p.sx; dy = p.y - p.sy;
       const L = Math.hypot(dx, dy), max = R * 0.95;
@@ -641,53 +755,95 @@ const Play = {
       const mx = R * 1.45 + 8;
       tx = Math.max(Math.min(mx, this.w / 2), Math.min(Math.max(this.w - mx, this.w / 2), tx));
       ty = Math.max(Math.min(mx, this.h / 2), Math.min(Math.max(this.h - mx, this.h / 2), ty));
-      th = Math.atan2(p.y - c.y, p.x - c.x);
-      td = Math.min(1, Math.hypot(p.x - c.x, p.y - c.y) / R);
+      th = Math.atan2(p.y - c.y, p.x - c.x); pd = Math.hypot(p.x - c.x, p.y - c.y);
+      td = Math.min(1, pd / R); p.th = th; p.pd = pd;
     }
     const s = p ? Math.min(0.5, Math.hypot(dx, dy) / R * ph.stretch) : 0, phi = Math.atan2(dy, dx);
-    const breathe = 1 + 0.014 * Math.sin(this.t * 2.2);
+    const breathe = 1 + (tex === 'crunch' || tex === 'rubber' ? .005 : .014) * Math.sin(this.t * 2.2);
     const sq = this.P * ph.squash * (1 - td * 0.6);
     const dentK = this.P * R * ph.dent * (0.35 + td * 0.65) * Math.max(0, 1 - s * 2.2);
-    let sum = 0;
+    const strand = ph.strand && p && pd > R * .85;
+    const reach = strand ? Math.min(pd * .97, R * ph.strand) : 0;
     for (let i = 0; i < N; i++) {
       const a = this.ang[i], sa = Math.sin(a), ca = Math.cos(a);
       let f = breathe * (1 - sq * sa * sa + sq * 0.8 * ca * ca);
       if (s > 0) { const cd = Math.cos(a - phi); f *= 1 + s * cd * cd - s * 0.42 * (1 - cd * cd); f += s * 0.3 * Math.max(0, cd) ** 3; }
-      let tgt = Math.min(R * 1.45, R * f);
-      if (p) {
-        const g = Math.exp(-(angDiff(a, th) ** 2) / (2 * 0.45 * 0.45));
-        tgt += -dentK * g + dentK * 0.12 * (1 - g);
-      }
+      if (ph.sag) f *= 1 + ph.sag * Math.max(0, sa) - ph.sag * .4 * Math.max(0, -sa) + ph.sag * .25 * ca * ca;
+      let tgt = Math.min(R * 1.45, (ph.mem ? this.rest[i] : R) * f);
+      if (p) { const g = Math.exp(-(angDiff(a, th) ** 2) / (2 * 0.45 * 0.45)); tgt += -dentK * g + dentK * 0.12 * (1 - g); }
+      if (strand) { const g2 = Math.exp(-(angDiff(a, th) ** 2) / (2 * ph.sigma * ph.sigma)); tgt = tgt * (1 - g2) + Math.max(tgt, reach) * g2; }
+      if (tex === 'crunch') tgt -= this.dmg[i] * R;
       this.tg[i] = tgt;
     }
     for (let i = 0; i < N; i++) {
       const l = this.r[(i + N - 1) % N], rr = this.r[(i + 1) % N];
-      const acc = ph.k * (this.tg[i] - this.r[i]) + ph.couple * (l + rr - 2 * this.r[i]);
-      this.rv[i] = (this.rv[i] + acc) * ph.damp;
+      this.rv[i] = (this.rv[i] + ph.k * (this.tg[i] - this.r[i]) + ph.couple * (l + rr - 2 * this.r[i])) * ph.damp;
     }
-    for (let i = 0; i < N; i++) { this.r[i] = Math.max(R * 0.3, this.r[i] + this.rv[i]); sum += this.r[i]; }
-    c.vx = (c.vx + (tx - c.x) * ph.kc) * ph.dc;
-    c.vy = (c.vy + (ty - c.y) * ph.kc) * ph.dc;
-    c.x += c.vx; c.y += c.vy;
+    for (let i = 0; i < N; i++) this.r[i] = Math.max(R * 0.25, this.r[i] + this.rv[i]);
+    if (ph.mem) for (let i = 0; i < N; i++) {
+      this.rest[i] += (this.r[i] - this.rest[i]) * ph.mem * (p ? 1 : .2);
+      this.rest[i] += (R - this.rest[i]) * ph.recover;
+      this.rest[i] = Math.max(R * .62, Math.min(R * 1.3, this.rest[i]));
+    }
+    if (tex === 'crunch') {
+      if (p && this.t - this.lastBreak > .13) { this.lastBreak = this.t; this.breakAt(th, .55); }
+      if (!p) { for (let i = 0; i < N; i++) this.dmg[i] = Math.max(0, this.dmg[i] - ph.regen); for (const cr of this.cracks) cr.life -= .004; this.cracks = this.cracks.filter(cr => cr.life > 0); }
+    }
+    if (tex === 'slime') {
+      if (strand && pd > R * 1.3 && this.t - this.lastDrip > .4) { this.lastDrip = this.t; this.spawnDrip(this.pointAt(th, .95), .045 + Math.random() * .03); Snd.drip(); }
+      if (!p && this.t > this.nextDrip) { this.nextDrip = this.t + 2.5 + Math.random() * 3; this.spawnDrip(this.pointAt(Math.PI / 2 + (Math.random() - .5) * .6, .97), .035); }
+    }
+    if (tex === 'rubber' && !p) {
+      const g = R * .012;
+      c.vx = (c.vx + (tx - c.x) * ph.kc) * ph.dc; c.x += c.vx;
+      c.vy += g; c.y += c.vy;
+      if (c.y < R * 1.6) { c.y = R * 1.6; c.vy = Math.abs(c.vy) * .5; }
+      if (c.y >= this.home.y) {
+        c.y = this.home.y;
+        if (c.vy > R * .03) {
+          const v = c.vy / R;
+          for (let i = 0; i < N; i++) { const sa = Math.sin(this.ang[i]); this.rv[i] += (-v * sa * sa * 1.1 + v * .6 * (1 - sa * sa)) * R * .7; }
+          if (c.vy > R * .05) { Snd.pok(ph.pitch * .9, Math.min(1, v * 5)); buzz(8); }
+          c.vy *= -.7;
+        } else c.vy = 0;
+      }
+    } else {
+      c.vx = (c.vx + (tx - c.x) * ph.kc) * ph.dc;
+      c.vy = (c.vy + (ty - c.y) * ph.kc) * ph.dc;
+      c.x += c.vx; c.y += c.vy;
+    }
+    const fy = this.floorY(), gp = R * .006;
     for (const q of this.parts) {
       if (q.type === 'word') { q.y += q.vy; q.life -= 0.018; }
+      else if (q.type === 'crumb') {
+        if (!q.rest) {
+          q.vy += gp * 1.6; q.x += q.vx; q.y += q.vy; q.rot += q.vr;
+          if (q.y > fy - q.s * .3) { q.y = fy - q.s * .3; q.vy *= -.35; q.vx *= .55; q.vr *= .5; if (Math.abs(q.vy) < 1) q.rest = true; }
+        } else q.life -= .006;
+      } else if (q.type === 'drip') {
+        q.vy += gp * 1.2; q.y += q.vy;
+        if (q.y >= fy - 2) { q.type = 'puddle'; q.y = fy; q.w = q.r; q.life = 1; Snd.drip(); }
+      } else if (q.type === 'puddle') { q.w += (q.r * 3.2 - q.w) * .08; q.life -= .006; }
       else { q.x += q.vx; q.y += q.vy; q.vy += 0.18; q.vx *= .98; q.life -= 0.022; q.rot += 0.05; }
     }
     this.parts = this.parts.filter(q => q.life > 0);
   },
   loop(now) {
     this.raf = requestAnimationFrame(t => this.loop(t));
-    let dt = Math.min(100, now - this.last); this.last = now;
+    const dt = Math.min(100, now - this.last); this.last = now;
     this.acc += dt;
     while (this.acc >= 1000 / 60) { this.step(); this.t += 1 / 60; this.acc -= 1000 / 60; }
     this.draw();
   },
-  blob(scale) {
+  blob(scale, rough) {
     const ctx = this.ctx, N = this.N, pts = [];
-    for (let i = 0; i < N; i++) { const a = this.ang[i], rr = this.r[i] * (scale || 1); pts.push({ x: this.c.x + rr * Math.cos(a), y: this.c.y + rr * Math.sin(a) }); }
+    for (let i = 0; i < N; i++) {
+      const a = this.ang[i], rr = this.r[i] * (scale || 1) * (rough ? 1 + this.rough[i] + this.dmg[i] * this.rough[(i * 7) % N] * 3 : 1);
+      pts.push({ x: this.c.x + rr * Math.cos(a), y: this.c.y + rr * Math.sin(a) });
+    }
     ctx.beginPath();
-    let m = { x: (pts[N - 1].x + pts[0].x) / 2, y: (pts[N - 1].y + pts[0].y) / 2 };
-    ctx.moveTo(m.x, m.y);
+    if (rough) { ctx.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < N; i++) ctx.lineTo(pts[i].x, pts[i].y); ctx.closePath(); return; }
+    ctx.moveTo((pts[N - 1].x + pts[0].x) / 2, (pts[N - 1].y + pts[0].y) / 2);
     for (let i = 0; i < N; i++) { const a = pts[i], b = pts[(i + 1) % N]; ctx.quadraticCurveTo(a.x, a.y, (a.x + b.x) / 2, (a.y + b.y) / 2); }
     ctx.closePath();
   },
@@ -697,16 +853,16 @@ const Play = {
     ctx.save();
     ctx.translate(pt.x, pt.y);
     ctx.rotate(a + Math.PI / 2 + extra - this.c.vx * 0.025 + (loc - 1) * 0.8 * Math.sign(extra || 0.0001));
-    ctx.scale(1, 0.7 + 0.3 * loc);
+    ctx.scale(1, 0.7 + 0.3 * Math.min(1.3, loc));
     fn(ctx, R);
     ctx.restore();
   },
   drawEars(k) {
     const kind = this.kind, col = k.color, inner = 'rgba(255,255,255,.55)';
     const ell = (ctx, x, y, rx, ry, f) => { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, TAU); ctx.fillStyle = f; ctx.fill(); };
-    if (kind === 'rabbit') [[-1.93, -0.14], [-1.21, 0.14]].forEach(([a, e]) => this.ear(a, e, (ctx, R) => { ell(ctx, 0, -R * .4, R * .2, R * .48, col); ell(ctx, 0, -R * .4, R * .09, R * .32, inner); }));
+    if (kind === 'rabbit') [[-1.93, -0.14], [-1.21, 0.14]].forEach(([a, e]) => this.ear(a, e, (ctx, R) => { ctx.globalAlpha = .85; ell(ctx, 0, -R * .4, R * .2, R * .48, col); ell(ctx, 0, -R * .4, R * .09, R * .32, inner); ctx.globalAlpha = 1; }));
     if (kind === 'cat') [[-2.2, -0.25], [-0.94, 0.25]].forEach(([a, e]) => this.ear(a, e, (ctx, R) => {
-      ctx.beginPath(); ctx.moveTo(-R * .3, R * .15); ctx.quadraticCurveTo(-R * .06, -R * .42, 0, -R * .42); ctx.quadraticCurveTo(R * .06, -R * .42, R * .3, R * .15); ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-R * .3, R * .15); ctx.quadraticCurveTo(-R * .06, -R * .42, 0, -R * .42); ctx.quadraticCurveTo(R * .06, -R * .42, R * .3, R * .15); ctx.closePath(); ctx.fillStyle = mix(col, '#FFFFFF', .15); ctx.fill();
       ctx.beginPath(); ctx.moveTo(-R * .14, R * .05); ctx.lineTo(0, -R * .24); ctx.lineTo(R * .14, R * .05); ctx.closePath(); ctx.fillStyle = 'rgba(255,158,187,.6)'; ctx.fill(); }));
     if (kind === 'bear') [[-2.3, -0.2], [-0.84, 0.2]].forEach(([a, e]) => this.ear(a, e, (ctx, R) => { ell(ctx, 0, -R * .1, R * .3, R * .3, col); ell(ctx, 0, -R * .1, R * .15, R * .15, inner); }));
     if (kind === 'chick') this.ear(-Math.PI / 2, 0, (ctx, R) => {
@@ -719,128 +875,167 @@ const Play = {
       ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = R * .03; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(-R * .12, -R * .1); ctx.lineTo(R * .1, -R * .18); ctx.moveTo(-R * .07, -R * .32); ctx.lineTo(R * .06, -R * .38); ctx.stroke(); });
   },
-  draw() {
-    const ctx = this.ctx, R = this.R, c = this.c, k = KINDS[this.kind], tex = k.tex, t = this.t;
-    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    ctx.clearRect(0, 0, this.w, this.h);
-    const wR = (this.radiusAt(0) + this.radiusAt(Math.PI)) / 2;
-    const hR = (this.radiusAt(Math.PI / 2) + this.radiusAt(-Math.PI / 2)) / 2;
-    // 그림자
-    const lift = Math.max(0, this.home.y - c.y) / R;
-    ctx.beginPath();
-    ctx.ellipse(c.x, this.home.y + R * 1.08, wR * (0.85 - lift * 0.2), R * (0.12 - lift * 0.03), 0, 0, TAU);
-    ctx.fillStyle = `rgba(74,43,58,${0.13 - lift * 0.04})`; ctx.fill();
-    // 귀
-    this.drawEars(k);
-    // 폭신 털 가장자리
-    if (tex === 'fluffy') {
-      ctx.fillStyle = k.color;
-      for (let i = 0; i < 72; i++) { const a = i / 72 * TAU, p = this.pointAt(a, 1.0); ctx.beginPath(); ctx.arc(p.x, p.y, R * (0.075 + 0.02 * Math.sin(i * 7.3)), 0, TAU); ctx.fill(); }
-    }
-    // 몸통
-    const g = ctx.createRadialGradient(c.x - R * .35, c.y - R * .45, R * .05, c.x, c.y, R * 1.25);
-    if (tex === 'mochi') { g.addColorStop(0, mix(k.color, '#FFFFFF', .7)); g.addColorStop(.6, mix(k.color, '#FFFFFF', .15)); g.addColorStop(1, mix(k.color, k.dark, .5)); }
-    else if (tex === 'fluffy') { g.addColorStop(0, mix(k.color, '#FFFFFF', .55)); g.addColorStop(.7, k.color); g.addColorStop(1, mix(k.color, k.dark, .6)); }
-    else { g.addColorStop(0, mix(k.color, '#FFFFFF', .55)); g.addColorStop(.55, k.color); g.addColorStop(1, k.dark); }
-    this.blob(); ctx.fillStyle = g;
-    ctx.globalAlpha = tex === 'jelly' ? 0.9 : 1; ctx.fill(); ctx.globalAlpha = 1;
+  drawBody(k) {
+    const ctx = this.ctx, R = this.R, c = this.c, tex = k.tex, t = this.t;
+    const rough = tex === 'crunch';
+    const g = ctx.createRadialGradient(c.x - R * .35, c.y - R * .45, R * .05, c.x, c.y, R * 1.3);
+    if (tex === 'jelly') { g.addColorStop(0, rgba('#FFFFFF', .75)); g.addColorStop(.45, rgba(k.color, .72)); g.addColorStop(1, rgba(k.dark, .9)); }
+    else if (tex === 'rubber') { g.addColorStop(0, mix(k.color, '#FFFFFF', .35)); g.addColorStop(.5, k.color); g.addColorStop(1, mix(k.dark, '#000000', .1)); }
+    else if (tex === 'mochi') { g.addColorStop(0, mix(k.color, '#FFFFFF', .75)); g.addColorStop(.65, mix(k.color, '#FFFFFF', .25)); g.addColorStop(1, mix(k.color, k.dark, .4)); }
+    else if (tex === 'crunch') { g.addColorStop(0, mix(k.color, '#FFFFFF', .3)); g.addColorStop(.7, k.color); g.addColorStop(1, mix(k.color, k.dark, .7)); }
+    else { g.addColorStop(0, mix(k.color, '#FFFFFF', .5)); g.addColorStop(.5, k.color); g.addColorStop(1, mix(k.dark, '#4A2B3A', .2)); }
+    this.blob(1, rough); ctx.fillStyle = g; ctx.fill();
+    if (rough) { this.blob(1, true); ctx.strokeStyle = rgba(k.dark, .55); ctx.lineWidth = 1.5; ctx.stroke(); }
 
     ctx.save();
-    this.blob(); ctx.clip();
-    // 안쪽 가장자리 그늘
-    this.blob(); ctx.lineWidth = R * .18; ctx.strokeStyle = rgba(k.dark, tex === 'mochi' ? .1 : .18); ctx.stroke();
+    this.blob(1, rough); ctx.clip();
+    if (tex !== 'jelly') { this.blob(); ctx.lineWidth = R * .18; ctx.strokeStyle = rgba(k.dark, tex === 'mochi' ? .08 : tex === 'rubber' ? .25 : .18); ctx.stroke(); }
     if (tex === 'jelly') {
-      const sg = ctx.createRadialGradient(c.x + R * .25, c.y + R * .55, 0, c.x + R * .25, c.y + R * .55, R * .9);
-      sg.addColorStop(0, 'rgba(255,255,255,.45)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+      // 젤리 속 빛 + 안쪽 테두리 + 관성으로 흔들리는 기포
+      const sg = ctx.createRadialGradient(c.x + R * .2, c.y + R * .55, 0, c.x + R * .2, c.y + R * .55, R * .9);
+      sg.addColorStop(0, 'rgba(255,255,255,.55)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = sg; ctx.fillRect(c.x - R * 2, c.y - R * 2, R * 4, R * 4);
+      this.blob(.9); ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = R * .03; ctx.stroke();
       for (const d of this.deco) {
-        const p = this.local(d.rho, d.a + Math.sin(t * .6 + d.ph) * .05);
-        ctx.beginPath(); ctx.arc(p.x, p.y, R * .035 * d.s, 0, TAU);
-        ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.5; ctx.stroke();
-        ctx.beginPath(); ctx.arc(p.x - R * .01 * d.s, p.y - R * .01 * d.s, R * .009 * d.s, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fill();
+        const p = this.local(d.rho, d.a + Math.sin(t * .6 + d.ph) * .06);
+        const ox = -c.vx * 3 * d.rho, oy = -c.vy * 3 * d.rho;
+        ctx.beginPath(); ctx.arc(p.x + ox, p.y + oy, R * .035 * d.s, 0, TAU);
+        ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.beginPath(); ctx.arc(p.x + ox - R * .01 * d.s, p.y + oy - R * .01 * d.s, R * .009 * d.s, 0, TAU); ctx.fillStyle = '#fff'; ctx.fill();
       }
     }
     if (tex === 'mochi') {
-      ctx.fillStyle = 'rgba(255,255,255,.75)';
-      for (const d of this.deco) { const p = this.local(d.rho, d.a); ctx.beginPath(); ctx.arc(p.x, p.y, R * .012 * d.s, 0, TAU); ctx.fill(); }
+      // 하얀 가루 + 누른 자국 그늘
+      ctx.fillStyle = 'rgba(255,255,255,.85)';
+      for (const d of this.deco) { const p = this.local(d.rho, d.a); ctx.beginPath(); ctx.arc(p.x, p.y, R * .013 * d.s, 0, TAU); ctx.fill(); }
+      for (let i = 0; i < this.N; i += 3) {
+        const dent = (R - this.rest[i]) / R;
+        if (dent > .04) { const p = this.local(.88, this.ang[i]); ctx.beginPath(); ctx.arc(p.x, p.y, R * .16, 0, TAU); ctx.fillStyle = rgba(k.dark, Math.min(.12, dent * .5)); ctx.fill(); }
+      }
     }
-    if (tex === 'fluffy') {
-      ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
-      for (const d of this.deco) { const p = this.local(d.rho, d.a); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + Math.cos(d.ph) * R * .05, p.y + Math.sin(d.ph) * R * .05); ctx.stroke(); }
-    }
-    if (tex === 'gloss') {
-      ctx.beginPath(); ctx.ellipse(c.x + R * .35, c.y + R * .55, R * .45, R * .14, -.6, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fill();
-    }
-    if (tex === 'glitter') {
+    if (tex === 'crunch') {
+      // 거친 설탕 알갱이 + 금
       for (const d of this.deco) {
-        const p = this.local(d.rho, d.a), a = .35 + .65 * Math.max(0, Math.sin(t * 3 + d.ph)), z = R * .05 * d.s * (.6 + .4 * a);
+        const p = this.local(d.rho, d.a), z = R * .018 * d.s;
+        ctx.fillStyle = d.col; ctx.beginPath();
+        ctx.moveTo(p.x - z, p.y); ctx.lineTo(p.x, p.y - z * .8); ctx.lineTo(p.x + z * .9, p.y + z * .2); ctx.lineTo(p.x, p.y + z); ctx.closePath(); ctx.fill();
+      }
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (const cr of this.cracks) {
+        ctx.strokeStyle = `rgba(30,60,100,${.55 * Math.min(1, cr.life * 1.5)})`; ctx.lineWidth = R * .022;
+        ctx.beginPath(); let moved = false;
+        for (const q of cr.pts) { if (!q) { moved = false; continue; } const p = this.local(q[0], q[1]); if (!moved) { ctx.moveTo(p.x, p.y); moved = true; } else ctx.lineTo(p.x, p.y); }
+        ctx.stroke();
+      }
+    }
+    if (tex === 'rubber') {
+      ctx.beginPath(); ctx.ellipse(c.x + R * .35, c.y + R * .55, R * .45, R * .14, -.6, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fill();
+    }
+    if (tex === 'slime') {
+      for (const d of this.deco) {
+        const p = this.local(d.rho, d.a + Math.sin(t * .4 + d.ph) * .08), a = .35 + .65 * Math.max(0, Math.sin(t * 3 + d.ph)), z = R * .05 * d.s * (.6 + .4 * a);
         ctx.globalAlpha = a; ctx.fillStyle = d.col;
         ctx.beginPath(); ctx.moveTo(p.x, p.y - z); ctx.quadraticCurveTo(p.x, p.y, p.x + z, p.y); ctx.quadraticCurveTo(p.x, p.y, p.x, p.y + z); ctx.quadraticCurveTo(p.x, p.y, p.x - z, p.y); ctx.quadraticCurveTo(p.x, p.y, p.x, p.y - z); ctx.fill();
       }
       ctx.globalAlpha = 1;
+      // 젖은 광택 줄무늬
+      ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = R * .035; ctx.lineCap = 'round';
+      ctx.beginPath(); const s0 = this.local(.8, 2.6), s1 = this.local(.82, 3.1), s2 = this.local(.78, 3.6); ctx.moveTo(s0.x, s0.y); ctx.quadraticCurveTo(s1.x, s1.y, s2.x, s2.y); ctx.stroke();
+      ctx.beginPath(); const u0 = this.local(.86, .3), u1 = this.local(.88, .7); ctx.moveTo(u0.x, u0.y); ctx.lineTo(u1.x, u1.y); ctx.lineWidth = R * .025; ctx.stroke();
     }
     ctx.restore();
 
-    // 하이라이트 (모양 따라 변형)
-    const hp = this.local(.55, -2.3), hs = this.radiusAt(-2.3) / R;
+    // 하이라이트
+    const hp = this.local(.55, -2.3), hs = Math.min(1.4, this.radiusAt(-2.3) / R);
     ctx.save(); ctx.translate(hp.x, hp.y); ctx.rotate(-.6);
-    if (tex === 'gloss') {
+    if (tex === 'rubber' || tex === 'slime') {
       ctx.beginPath(); ctx.ellipse(0, 0, R * .3 * hs, R * .15 * hs, 0, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fill();
       ctx.beginPath(); ctx.arc(R * .38, R * .02, R * .05, 0, TAU); ctx.fill();
-    } else if (tex === 'mochi' || tex === 'fluffy') {
-      const hg = ctx.createRadialGradient(0, 0, 0, 0, 0, R * .35 * hs); hg.addColorStop(0, 'rgba(255,255,255,.6)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(0, 0, R * .4 * hs, R * .26 * hs, 0, 0, TAU); ctx.fill();
-    } else {
-      ctx.beginPath(); ctx.ellipse(0, 0, R * .26 * hs, R * .13 * hs, 0, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fill();
+    } else if (tex === 'mochi') {
+      const hg = ctx.createRadialGradient(0, 0, 0, 0, 0, R * .4 * hs); hg.addColorStop(0, 'rgba(255,255,255,.65)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(0, 0, R * .45 * hs, R * .3 * hs, 0, 0, TAU); ctx.fill();
+    } else if (tex === 'jelly') {
+      ctx.beginPath(); ctx.ellipse(0, 0, R * .26 * hs, R * .13 * hs, 0, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fill();
       ctx.beginPath(); ctx.arc(R * .33, R * .04, R * .04, 0, TAU); ctx.fill();
+    } else {
+      ctx.beginPath(); ctx.ellipse(0, 0, R * .22 * hs, R * .1 * hs, 0, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill();
     }
     ctx.restore();
+  },
+  draw() {
+    const ctx = this.ctx, R = this.R, c = this.c, k = this.K, tex = k.tex, t = this.t;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.clearRect(0, 0, this.w, this.h);
+    const wR = (this.radiusAt(0) + this.radiusAt(Math.PI)) / 2;
+    const hR = (this.radiusAt(Math.PI / 2) + this.radiusAt(-Math.PI / 2)) / 2;
+    const fy = this.floorY();
+    // 그림자 (젤리는 색이 비치는 그림자)
+    const lift = Math.max(0, this.home.y - c.y) / R;
+    ctx.beginPath();
+    ctx.ellipse(c.x, fy, Math.max(R * .2, wR * (0.85 - lift * 0.25)), R * Math.max(.04, 0.12 - lift * 0.035), 0, 0, TAU);
+    ctx.fillStyle = tex === 'jelly' ? rgba(k.dark, .28) : `rgba(74,43,58,${Math.max(.04, 0.13 - lift * 0.045)})`; ctx.fill();
+    // 바닥 웅덩이
+    for (const q of this.parts) if (q.type === 'puddle') {
+      ctx.globalAlpha = Math.max(0, q.life);
+      ctx.beginPath(); ctx.ellipse(q.x, q.y, q.w, q.w * .28, 0, 0, TAU); ctx.fillStyle = k.color; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(q.x - q.w * .3, q.y - q.w * .06, q.w * .25, q.w * .06, 0, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    this.drawEars(k);
+    this.drawBody(k);
 
     // 얼굴
     const sx = wR / R, sy = hR / R;
     const fx = c.x + (this.radiusAt(0) - this.radiusAt(Math.PI)) * .3;
-    const fy = c.y + R * .08 * sy + (this.radiusAt(Math.PI / 2) - this.radiusAt(-Math.PI / 2)) * .2;
-    const ex = R * .3 * sx, er = R * .075;
+    const fy2 = c.y + R * .08 * sy + (this.radiusAt(Math.PI / 2) - this.radiusAt(-Math.PI / 2)) * .2 - (k.phys.sag ? R * .08 : 0);
+    const ex = R * .3 * Math.min(1.4, sx), er = R * .075;
     const pressed = this.P > .35;
     if (t > this.blinkAt + .14) this.blinkAt = t + 2 + Math.random() * 3;
     const blinking = t > this.blinkAt;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#4A2B3A'; ctx.fillStyle = '#4A2B3A'; ctx.lineWidth = R * .04;
+    ctx.strokeStyle = '#4A2B3A'; ctx.lineWidth = R * .04;
     [-1, 1].forEach(side => {
-      const x = fx + side * ex, y = fy;
-      if (pressed) {
-        ctx.beginPath(); ctx.moveTo(x - side * er, y - er); ctx.lineTo(x + side * er * .7, y); ctx.lineTo(x - side * er, y + er); ctx.stroke();
-      } else if (blinking) {
-        ctx.beginPath(); ctx.arc(x, y - er * .3, er, .2 * Math.PI, .8 * Math.PI); ctx.stroke();
-      } else {
+      const x = fx + side * ex, y = fy2;
+      if (pressed) { ctx.beginPath(); ctx.moveTo(x - side * er, y - er); ctx.lineTo(x + side * er * .7, y); ctx.lineTo(x - side * er, y + er); ctx.stroke(); }
+      else if (blinking) { ctx.beginPath(); ctx.arc(x, y - er * .3, er, .2 * Math.PI, .8 * Math.PI); ctx.stroke(); }
+      else {
         ctx.beginPath(); ctx.ellipse(x, y, er, er * 1.1 * Math.min(1.2, sy), 0, 0, TAU); ctx.fillStyle = '#4A2B3A'; ctx.fill();
         ctx.beginPath(); ctx.arc(x + er * .35, y - er * .4, er * .35, 0, TAU); ctx.fillStyle = '#fff'; ctx.fill();
       }
     });
-    // 볼터치
     ctx.fillStyle = `rgba(255,111,145,${pressed ? .85 : .6})`;
-    [-1, 1].forEach(side => { ctx.beginPath(); ctx.ellipse(fx + side * R * .5 * sx, fy + R * .19, R * .13 * sx, R * .075, 0, 0, TAU); ctx.fill(); });
-    // 입
-    const my = fy + R * .17;
+    [-1, 1].forEach(side => { ctx.beginPath(); ctx.ellipse(fx + side * R * .5 * Math.min(1.4, sx), fy2 + R * .19, R * .13, R * .075, 0, 0, TAU); ctx.fill(); });
+    const my = fy2 + R * .17;
     if (this.kind === 'chick') {
       ctx.beginPath(); ctx.moveTo(fx - R * .1, my - R * .04); ctx.lineTo(fx + R * .1, my - R * .04); ctx.lineTo(fx, my + (pressed ? R * .12 : R * .08)); ctx.closePath(); ctx.fillStyle = '#F59F00'; ctx.fill();
     } else if (pressed) {
       ctx.beginPath(); ctx.ellipse(fx, my + R * .02, R * .06, R * .075, 0, 0, TAU); ctx.fillStyle = '#8A2B4A'; ctx.fill();
     } else {
-      ctx.lineWidth = R * .035; ctx.strokeStyle = '#4A2B3A';
+      ctx.lineWidth = R * .035;
       ctx.beginPath(); ctx.moveTo(fx - R * .1, my - R * .02); ctx.quadraticCurveTo(fx - R * .05, my + R * .07, fx, my - R * .01); ctx.quadraticCurveTo(fx + R * .05, my + R * .07, fx + R * .1, my - R * .02); ctx.stroke();
     }
+
     // 파티클
     for (const q of this.parts) {
-      ctx.save(); ctx.globalAlpha = Math.max(0, q.life); ctx.translate(q.x, q.y); ctx.rotate(q.rot);
-      if (q.type === 'word') {
+      if (q.type === 'puddle') continue;
+      ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, q.life * (q.type === 'crumb' ? 2 : 1))); ctx.translate(q.x, q.y);
+      if (q.type === 'drip') {
+        const len = Math.min(q.r * 3.5, q.r + q.vy * 2.5);
+        ctx.beginPath(); ctx.arc(0, 0, q.r, 0, Math.PI); ctx.quadraticCurveTo(-q.r, -len * .4, 0, -len - q.r * .3); ctx.quadraticCurveTo(q.r, -len * .4, q.r, 0); ctx.fillStyle = k.color; ctx.fill();
+        ctx.beginPath(); ctx.arc(-q.r * .35, -q.r * .2, q.r * .25, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fill();
+      } else if (q.type === 'crumb') {
+        ctx.rotate(q.rot); ctx.beginPath();
+        q.shape.forEach((m, i) => { const a = i / q.shape.length * TAU; ctx.lineTo(Math.cos(a) * q.s * m, Math.sin(a) * q.s * m); });
+        ctx.closePath(); ctx.fillStyle = q.col; ctx.fill(); ctx.strokeStyle = rgba(k.dark, .6); ctx.lineWidth = 1; ctx.stroke();
+      } else if (q.type === 'word') {
+        ctx.rotate(q.rot);
         ctx.font = `${Math.round(R * .26)}px Jua, sans-serif`; ctx.textAlign = 'center';
         ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.strokeText(q.text, 0, 0); ctx.fillStyle = q.col; ctx.fillText(q.text, 0, 0);
       } else if (q.type === 'heart') {
-        const s = q.s; ctx.fillStyle = q.col; ctx.beginPath(); ctx.moveTo(0, s * .35);
+        ctx.rotate(q.rot); const s = q.s; ctx.fillStyle = q.col; ctx.beginPath(); ctx.moveTo(0, s * .35);
         ctx.bezierCurveTo(-s, -s * .3, -s * .45, -s, 0, -s * .45); ctx.bezierCurveTo(s * .45, -s, s, -s * .3, 0, s * .35); ctx.fill();
       } else {
-        const s = q.s; ctx.fillStyle = q.col; ctx.beginPath();
+        ctx.rotate(q.rot); const s = q.s; ctx.fillStyle = q.col; ctx.beginPath();
         for (let i = 0; i < 10; i++) { const rr = i % 2 ? s * .45 : s, a = i / 10 * TAU - Math.PI / 2; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
         ctx.closePath(); ctx.fill();
       }
@@ -848,6 +1043,7 @@ const Play = {
     }
   }
 };
+
 Play.init();
 window.addEventListener('pagehide', save);
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
