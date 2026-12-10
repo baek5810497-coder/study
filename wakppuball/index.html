@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#FFF5F8">
 <title>왁뿌볼</title>
+<meta name="claude:search" content="왁뿌볼은 귀여운 파스텔 분위기의 캡슐 뽑기(가챠) 게임이에요. 뽑기 기계 손잡이를 돌려 캡슐을 뽑고, 톡톡 눌러 열어 토끼·병아리·고양이·곰·유니콘 볼 친구 5종을 도감에 모아요. 모은 볼을 누르면 젤리, 고무공, 모찌, 마시멜로, 슬라임처럼 말랑하게 눌리고 늘어나는 촉감 놀이를 할 수 있어요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -282,7 +283,7 @@ const ORDER = ['rabbit','chick','cat','bear','unicorn'];
 const WEIGHTS = { rabbit:30, chick:30, cat:15, bear:15, unicorn:10 };
 
 /* ---------- 저장 ---------- */
-const today = () => new Date().toISOString().slice(0,10);
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 let S;
 try { S = JSON.parse(localStorage.getItem('wakppuball')) || null; } catch(e) { S = null; }
 if (!S) S = { coins:12, free:3, day:today(), owned:{}, touches:{}, last:null, sound:true };
