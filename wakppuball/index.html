@@ -40,7 +40,7 @@ h1{margin:0;font-family:'Jua',sans-serif;font-weight:400}
 /* machine */
 .machine{display:flex;flex-direction:column;align-items:center;margin-top:18px;flex:none}
 .dome{width:264px;height:264px;border-radius:50%;background:#fff;border:8px solid #FFC2D6;position:relative;overflow:hidden}
-.dome .b{position:absolute;width:76px;height:76px;animation:bob 3s ease-in-out infinite}
+.dome .b{position:absolute;width:66px;height:66px;animation:bob 3s ease-in-out infinite}
 .dome .b svg{display:block}
 .dome .shine{position:absolute;left:40px;top:26px;width:40px;height:16px;border-radius:50%;background:#fff;opacity:.85;transform:rotate(-30deg);z-index:2}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -95,7 +95,7 @@ h1{margin:0;font-family:'Jua',sans-serif;font-weight:400}
 .bar{margin-top:12px;height:14px;border-radius:7px;background:#FFE0EA;overflow:hidden;flex:none}
 .bar i{display:block;height:100%;border-radius:7px;background:#F06595;transition:width .5s}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;flex:none}
-.cell{position:relative;height:160px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;border:0;cursor:pointer;transition:transform .1s}
+.cell{position:relative;height:150px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;border:0;cursor:pointer;transition:transform .1s}
 .cell:active{transform:scale(.96)}
 .cell:last-child{grid-column:1 / -1}
 .cell .nm{font-family:'Jua',sans-serif;font-size:17px}
@@ -136,11 +136,15 @@ h1{margin:0;font-family:'Jua',sans-serif;font-weight:400}
   </div>
   <div class="machine">
     <div class="dome" id="dome">
-      <div class="b" style="left:20px;top:130px;animation-delay:-.4s" data-k="chick"></div>
-      <div class="b" style="left:88px;top:156px;animation-delay:-1.2s" data-k="rabbit"></div>
-      <div class="b" style="left:158px;top:128px;animation-delay:-2s" data-k="bear"></div>
-      <div class="b" style="left:48px;top:58px;animation-delay:-.8s" data-k="cat"></div>
-      <div class="b" style="left:126px;top:54px;animation-delay:-1.6s" data-k="unicorn"></div>
+      <div class="b" style="left:22px;top:168px;animation-delay:-.4s" data-k="chick"></div>
+      <div class="b" style="left:80px;top:178px;animation-delay:-1.2s" data-k="rabbit"></div>
+      <div class="b" style="left:138px;top:176px;animation-delay:-2s" data-k="frog"></div>
+      <div class="b" style="left:184px;top:150px;animation-delay:-.7s" data-k="whale"></div>
+      <div class="b" style="left:24px;top:108px;animation-delay:-1.4s" data-k="dog"></div>
+      <div class="b" style="left:88px;top:116px;animation-delay:-.2s" data-k="bear"></div>
+      <div class="b" style="left:154px;top:104px;animation-delay:-1.8s" data-k="sheep"></div>
+      <div class="b" style="left:56px;top:50px;animation-delay:-.8s" data-k="cat"></div>
+      <div class="b" style="left:124px;top:44px;animation-delay:-1.6s" data-k="unicorn"></div>
       <div class="shine"></div>
     </div>
     <div class="base">
@@ -216,7 +220,7 @@ h1{margin:0;font-family:'Jua',sans-serif;font-weight:400}
 <section class="screen" id="collection" aria-label="도감">
   <div class="topbar">
     <div class="logo">왁뿌볼</div>
-    <div class="jua" style="font-size:17px;color:var(--sub)" id="colCount">0 / 5 모음</div>
+    <div class="jua" style="font-size:17px;color:var(--sub)" id="colCount">0 / 9 모음</div>
   </div>
   <h1 style="font-size:28px;margin-top:12px">내 왁뿌볼 도감</h1>
   <div class="bar"><i id="colBar" style="width:0"></i></div>
@@ -282,11 +286,27 @@ const KINDS = {
   unicorn: { name:'라벤더 유니콘볼', color:'#C7A8F0', dark:'#9C7BD6', light:'#EFE5FF', stars:3, tex:'slime', texName:'주르륵 슬라임',
     desc:'무지개 구름 위에 사는 수줍은 친구.<br>반짝이 슬라임이라 쭉 당기면 주르륵 흘러내려요.', words:['주르륵','찌익~','뾰로롱'],
     hint:'쭉 당기면 늘어지다 뚝뚝 흘러내려요',
-    phys:{k:.03, damp:.9, couple:.35, dent:.55, squash:.3, pull:.35, stretch:.45, kc:.05, dc:.86, tap:.8, pitch:1.15, sag:.13, strand:2.0, sigma:.17} }
+    phys:{k:.03, damp:.9, couple:.35, dent:.55, squash:.3, pull:.35, stretch:.45, kc:.05, dc:.86, tap:.8, pitch:1.15, sag:.13, strand:2.0, sigma:.17} },
+  dog: { name:'버터 강아지볼', color:'#FFD3A0', dark:'#E09A55', light:'#FFF1E0', stars:1, tex:'butter', texName:'버터 슬라임',
+    desc:'갓 구운 빵에 버터 바르는 걸 좋아하는 강아지.<br>꾹 누르면 버터처럼 스윽 넓게 펴 발려요.', words:['스윽~','부드럽~','멍!'],
+    hint:'꾹 눌러 펴 바르면 모양이 그대로 남아요',
+    phys:{k:.035, damp:.72, couple:.42, dent:.45, squash:.5, pull:.22, stretch:.5, kc:.05, dc:.8, tap:.4, pitch:.85, mem:.1, recover:.0025, memMin:.55, memMax:1.45} },
+  sheep: { name:'구름 양볼', color:'#E9E4FA', dark:'#A99BD8', light:'#F5F3FC', stars:2, tex:'cloud', texName:'구름 슬라임',
+    desc:'하늘을 둥실둥실 떠다니는 양.<br>폭신한 구름 슬라임이라 당기면 솜털이 사르르 날려요.', words:['사르르','둥실~','메에'],
+    hint:'꾹 누르면 푹 꺼지고, 당기면 솜털이 날려요',
+    phys:{k:.035, damp:.88, couple:.3, dent:.7, squash:.3, pull:.3, stretch:.35, kc:.04, dc:.9, tap:.7, pitch:1.2} },
+  whale: { name:'버블 고래볼', color:'#7FD6EA', dark:'#3AA8C6', light:'#E2F7FB', stars:2, tex:'bubble', texName:'버블 슬라임',
+    desc:'바닷속에서 공기방울 만들기가 취미인 고래.<br>누르면 안에 숨은 방울이 뽁뽁 터져요.', words:['뽁!','뽀글뽀글','뽁뽁!'],
+    hint:'눌러서 방울을 터뜨려요. 당기면 새 방울이 생겨요',
+    phys:{k:.065, damp:.9, couple:.2, dent:.45, squash:.24, pull:.4, stretch:.4, kc:.07, dc:.88, tap:1, pitch:1.1} },
+  frog: { name:'알알 개구리볼', color:'#B8E07A', dark:'#7DB13A', light:'#F0F9E0', stars:1, tex:'beads', texName:'알갱이 슬라임',
+    desc:'연못가에서 알록달록 구슬을 모으는 개구리.<br>폼 알갱이가 가득해서 누르면 타닥타닥 소리가 나요.', words:['타닥!','바스락','개굴!'],
+    hint:'꾹 누르면 알갱이가 타닥타닥 밀려나요',
+    phys:{k:.12, damp:.8, couple:.22, dent:.35, squash:.2, pull:.3, stretch:.25, kc:.1, dc:.82, tap:.8, pitch:1} }
 };
 
-const ORDER = ['rabbit','chick','cat','bear','unicorn'];
-const WEIGHTS = { rabbit:30, chick:30, cat:15, bear:15, unicorn:10 };
+const ORDER = ['rabbit','chick','dog','frog','cat','bear','sheep','whale','unicorn'];
+const WEIGHTS = { rabbit:18, chick:18, dog:18, frog:18, cat:9, bear:9, sheep:9, whale:9, unicorn:8 };
 
 /* ---------- 저장 ---------- */
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
@@ -309,12 +329,19 @@ function ballSVG(kind, size, locked) {
   if (kind === 'bear') ears = `<circle cx="24" cy="28" r="11" fill="${c}"/><circle cx="76" cy="28" r="11" fill="${c}"/><circle cx="24" cy="28" r="5" fill="#fff" opacity=".6"/><circle cx="76" cy="28" r="5" fill="#fff" opacity=".6"/>`;
   if (kind === 'chick') ears = `<path d="M50 22 C44 12 46 6 50 6 C54 6 56 12 50 22 Z" fill="${c}"/><path d="M50 22 C56 14 62 13 63 16 C64 19 58 21 50 22 Z" fill="${c}"/>`;
   if (kind === 'unicorn') ears = `<polygon points="50,2 43,26 57,26" fill="${horn}"/><path d="M45 18 L55 14 M44 23 L56 19" stroke="#fff" stroke-width="1.6" opacity=".8"/>`;
+  const dk = locked ? '#DCD2D8' : mix(k.color, k.dark, .45);
+  let over = '', e1 = [38, 58], e2 = [62, 58];
+  if (kind === 'dog') over = `<ellipse cx="17" cy="56" rx="8" ry="17" fill="${dk}" transform="rotate(18 17 56)"/><ellipse cx="83" cy="56" rx="8" ry="17" fill="${dk}" transform="rotate(-18 83 56)"/>`;
+  if (kind === 'sheep') ears = `<ellipse cx="13" cy="50" rx="10" ry="5" fill="${dk}" transform="rotate(-15 13 50)"/><ellipse cx="87" cy="50" rx="10" ry="5" fill="${dk}" transform="rotate(15 87 50)"/><circle cx="38" cy="25" r="9" fill="#fff" stroke="${dk}" stroke-width="1.5"/><circle cx="62" cy="25" r="9" fill="#fff" stroke="${dk}" stroke-width="1.5"/><circle cx="50" cy="20" r="10" fill="#fff" stroke="${dk}" stroke-width="1.5"/>`;
+  if (kind === 'whale') ears = `<path d="M50 22 L50 10 M50 11 C45 3 38 4 35 10 M50 11 C55 3 62 4 65 10" stroke="${locked ? '#DCD2D8' : '#5CC4DD'}" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="33" cy="14" r="2.2" fill="${locked ? '#DCD2D8' : '#5CC4DD'}"/><circle cx="67" cy="14" r="2.2" fill="${locked ? '#DCD2D8' : '#5CC4DD'}"/>`;
+  if (kind === 'frog') { ears = `<circle cx="33" cy="28" r="12" fill="${c}"/><circle cx="67" cy="28" r="12" fill="${c}"/>`; e1 = [33, 27]; e2 = [67, 27]; }
   const mouth = kind === 'chick' ? `<polygon points="45,65 55,65 50,71" fill="${locked ? '#CBBFC6' : '#F59F00'}"/>`
+    : kind === 'frog' ? `<path d="M37 64 Q50 75 63 64" stroke="${eye}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
     : `<path d="M45 66 Q47.5 70 50 66 Q52.5 70 55 66" stroke="${eye}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
   return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${locked ? '아직 못 만난 친구' : k.name}">${ears}
 <circle cx="50" cy="58" r="38" fill="${c}"/><ellipse cx="38" cy="40" rx="10" ry="6" fill="#fff" opacity=".55" transform="rotate(-25 38 40)"/>
-<circle cx="38" cy="58" r="4" fill="${eye}"/><circle cx="62" cy="58" r="4" fill="${eye}"/><circle cx="39.5" cy="56.5" r="1.3" fill="#fff"/><circle cx="63.5" cy="56.5" r="1.3" fill="#fff"/>
-<ellipse cx="30" cy="67" rx="6" ry="3.5" fill="${bl}"/><ellipse cx="70" cy="67" rx="6" ry="3.5" fill="${bl}"/>${mouth}</svg>`;
+<circle cx="${e1[0]}" cy="${e1[1]}" r="4" fill="${eye}"/><circle cx="${e2[0]}" cy="${e2[1]}" r="4" fill="${eye}"/><circle cx="${e1[0] + 1.5}" cy="${e1[1] - 1.5}" r="1.3" fill="#fff"/><circle cx="${e2[0] + 1.5}" cy="${e2[1] - 1.5}" r="1.3" fill="#fff"/>
+<ellipse cx="30" cy="67" rx="6" ry="3.5" fill="${bl}"/><ellipse cx="70" cy="67" rx="6" ry="3.5" fill="${bl}"/>${mouth}${over}</svg>`;
 }
 let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2000); }
@@ -380,6 +407,10 @@ const Snd = {
     for (let i = 0; i < n; i++) this.noise(.02 + Math.random() * .03, 'bandpass', 2200 + Math.random() * 2800, 1500 + Math.random() * 900, .3 * (.5 + power * .5), i * .028 + Math.random() * .02, 1.4);
     this.noise(.09, 'lowpass', 600, 200, .14 * power);
   },
+  crackle(power) {
+    const n = 3 + Math.round(power * 4);
+    for (let i = 0; i < n; i++) this.noise(.012, 'bandpass', 4000 + Math.random() * 3000, 3500, .22 * Math.min(1, .4 + power * .6), Math.random() * .09, 3);
+  },
   squelch(s) { this.noise(.26, 'lowpass', 1500, 220, .25 * s, 0, 5); this.tone(110, 65, .22, 'sine', .12 * s); },
   bloop(p) { this.tone(260 * p, 760 * p, .09, 'sine', .18); },
   stretch() { this.noise(.13, 'bandpass', 500, 1000, .1, 0, 4); },
@@ -414,7 +445,7 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
 }));
 
 /* ---------- 1. 홈 ---------- */
-document.querySelectorAll('#dome .b').forEach(b => b.innerHTML = ballSVG(b.dataset.k, 76));
+document.querySelectorAll('#dome .b').forEach(b => b.innerHTML = ballSVG(b.dataset.k, 66));
 function renderHome() {
   $('#coinCount').textContent = S.coins;
   $('#freeCount').textContent = S.free + '번';
@@ -522,10 +553,11 @@ $('#again').addEventListener('click', () => { show('home'); setTimeout(spin, 350
 /* ---------- 4. 도감 ---------- */
 function renderCollection() {
   const got = ORDER.filter(k => S.owned[k]).length;
-  $('#colCount').textContent = `${got} / 5 모음`;
-  $('#colBar').style.width = (got / 5 * 100) + '%';
-  $('#colMsg').textContent = got === 5 ? '모든 친구를 모았어요! 왁뿌볼 마스터 배지 획득!' :
-    got === 0 ? '아직 모은 친구가 없어요. 뽑기를 돌려 볼까요?' : `${5 - got}마리만 더 모으면 특별 배지를 받아요!`;
+  const total = ORDER.length;
+  $('#colCount').textContent = `${got} / ${total} 모음`;
+  $('#colBar').style.width = (got / total * 100) + '%';
+  $('#colMsg').textContent = got === total ? '모든 친구를 모았어요! 왁뿌볼 마스터 배지 획득!' :
+    got === 0 ? '아직 모은 친구가 없어요. 뽑기를 돌려 볼까요?' : `${total - got}마리만 더 모으면 특별 배지를 받아요!`;
   const grid = $('#colGrid');
   grid.innerHTML = '';
   ORDER.forEach(kind => {
@@ -534,7 +566,7 @@ function renderCollection() {
     b.type = 'button'; b.className = 'cell';
     b.style.background = locked ? '#F3EDF0' : k.light;
     b.setAttribute('aria-label', locked ? '아직 못 만난 친구' : `${k.name} 만지기`);
-    b.innerHTML = ballSVG(kind, 88, locked) +
+    b.innerHTML = ballSVG(kind, 82, locked) +
       `<div class="nm" style="color:${locked ? '#8A7480' : '#4A2B3A'}">${locked ? '???' : k.name}</div>` +
       `<div class="st">${'★'.repeat(k.stars)}${k.stars === 3 ? ' 레어' : ''}</div>` +
       (n > 1 ? `<span class="cnt">x${n}</span>` : '');
@@ -596,15 +628,15 @@ const Play = {
     this.kind = kind;
     const k = KINDS[kind], tex = k.tex;
     this.deco = [];
-    const n = { jelly: 9, rubber: 0, mochi: 55, crunch: 150, slime: 30 }[tex];
+    const n = { jelly: 9, rubber: 0, mochi: 55, crunch: 150, slime: 30, butter: 0, cloud: 12, bubble: 14, beads: 46 }[tex];
     for (let i = 0; i < n; i++) this.deco.push({
-      rho: Math.sqrt(Math.random()) * .88, a: Math.random() * TAU, s: .5 + Math.random(), ph: Math.random() * TAU,
-      col: tex === 'crunch' ? (i % 3 === 0 ? rgba(k.dark, .55) : 'rgba(255,255,255,.8)') : ['#FFFFFF', '#FFE066', '#FF9EBB', '#8EDDC4', '#8CCBF5'][i % 5]
+      rho: Math.sqrt(Math.random()) * (tex === 'beads' ? .97 : tex === 'bubble' ? .78 : .88), a: Math.random() * TAU, s: .5 + Math.random(), ph: Math.random() * TAU,
+      col: tex === 'beads' ? ['#FF6F91', '#FFC94D', '#5AC8FA', '#FFFFFF', '#B07CF0', '#FF9EBB'][i % 6] : tex === 'crunch' ? (i % 3 === 0 ? rgba(k.dark, .55) : 'rgba(255,255,255,.8)') : ['#FFFFFF', '#FFE066', '#FF9EBB', '#8EDDC4', '#8CCBF5'][i % 5]
     });
     const raw = [];
     for (let i = 0; i < this.N; i++) raw[i] = tex === 'crunch' ? (Math.random() - .5) * .09 : 0;
     for (let i = 0; i < this.N; i++) this.rough[i] = (raw[(i + this.N - 1) % this.N] + raw[i] * 2 + raw[(i + 1) % this.N]) / 4 + (tex === 'crunch' ? (Math.random() - .5) * .03 : 0);
-    this.parts = []; this.cracks = []; this.ptr = null; this.P = 0;
+    this.parts = []; this.cracks = []; this.ptr = null; this.P = 0; this.lastFx2 = 0; this.nextBubble = 0;
   },
   resize() {
     const r = this.cv.getBoundingClientRect();
@@ -645,6 +677,10 @@ const Play = {
     if (tex === 'mochi') { Snd.noise(.22, 'lowpass', 700, 180, .25); Snd.tone(140, 95, .2, 'sine', .18); buzz(25); }
     if (tex === 'crunch') { this.breakAt(this.ptr.th, 1); this.lastBreak = this.t; }
     if (tex === 'slime') { Snd.squelch(.8); buzz(30); }
+    if (tex === 'butter') { Snd.noise(.28, 'lowpass', 500, 180, .2); Snd.tone(120, 90, .22, 'sine', .14); buzz(20); }
+    if (tex === 'cloud') { Snd.noise(.3, 'highpass', 3500, 1500, .09); buzz(5); }
+    if (tex === 'bubble') { Snd.tone(300, 200, .08, 'sine', .1); this.popBubbles(p.x, p.y, this.R * .4); }
+    if (tex === 'beads') { Snd.crackle(1); buzz([5, 15, 5, 15]); }
     this.count();
   },
   move(e) {
@@ -658,6 +694,8 @@ const Play = {
       if (tex === 'mochi') Snd.stretch();
       else if (tex === 'slime') Snd.squelch(.35);
       else if (tex === 'jelly') Snd.tone(220, 170, .08, 'sine', .07);
+      else if (tex === 'butter') Snd.noise(.14, 'lowpass', 380, 240, .07);
+      else if (tex === 'cloud') Snd.noise(.16, 'highpass', 4000, 2200, .05);
     }
   },
   up(e) {
@@ -678,6 +716,19 @@ const Play = {
         Snd.thud(); this.pop(1);
       } else if (tex === 'crunch') {
         this.breakAt(th, 1.6);
+      } else if (tex === 'butter') {
+        for (let i = 0; i < this.N; i++) this.rv[i] += -g(i) * .07 * R;
+        Snd.tone(140, 90, .14, 'sine', .18); this.pop(1);
+      } else if (tex === 'cloud') {
+        for (let i = 0; i < this.N; i++) this.rv[i] += -g(i) * .12 * R;
+        this.c.vy -= R * .03; for (let j = 0; j < 5; j++) this.spawnFluff(this.pointAt(th + (Math.random() - .5), 1));
+        Snd.tone(900, 1200, .18, 'sine', .06); this.pop(1);
+      } else if (tex === 'bubble') {
+        for (let i = 0; i < this.N; i++) this.rv[i] += -g(i) * .1 * R;
+        this.popBubbles(p.x, p.y, R * .6); Snd.bloop(ph.pitch); this.pop(1);
+      } else if (tex === 'beads') {
+        for (let i = 0; i < this.N; i++) this.rv[i] += -g(i) * .08 * R;
+        Snd.crackle(1.3); this.scatterBeads(th, 3); this.pop(1, true);
       } else if (tex === 'slime') {
         for (let i = 0; i < this.N; i++) this.rv[i] += (-g(i) * .12 + .02) * R;
         Snd.bloop(ph.pitch); this.spawnDrip(this.pointAt(Math.PI / 2, .96), .05); this.pop(1);
@@ -690,6 +741,10 @@ const Play = {
         if (p.pd > R * 1.05) { Snd.snap(); buzz(30); this.pop(3); } else { Snd.tone(150, 110, .15, 'sine', .15); this.pop(1); }
       }
       if (tex === 'crunch') { Snd.crunch(.4); this.pop(0); }
+      if (tex === 'butter') { Snd.tone(130, 90, .16, 'sine', .12); this.pop(1); }
+      if (tex === 'cloud') { this.c.vy -= R * .03; Snd.tone(700, 950, .2, 'sine', .06); this.pop(1); }
+      if (tex === 'bubble') { Snd.bloop(ph.pitch); this.pop(2); }
+      if (tex === 'beads') { Snd.crackle(.6); this.pop(1); }
       if (tex === 'slime') {
         Snd.squelch(1); Snd.bloop(ph.pitch * .8); buzz(40);
         const tip = this.pointAt(th, .95);
@@ -728,6 +783,30 @@ const Play = {
     Snd.crunch(Math.min(1, power)); buzz([6, 25, 6, 25, 6]);
     if (power > 1 || Math.random() < .15) this.pop(0, true);
   },
+  spawnFluff(pt) {
+    this.parts.push({ type: 'fluff', x: pt.x, y: pt.y, vx: (Math.random() - .5) * 1.2, vy: -.3 - Math.random() * .5, s: this.R * (.05 + Math.random() * .05), life: 1 });
+  },
+  popBubbles(px, py, rad) {
+    let n = 0;
+    this.deco = this.deco.filter(d => {
+      const q = this.local(d.rho, d.a);
+      if (Math.hypot(q.x - px, q.y - py) < rad) {
+        this.parts.push({ type: 'ring', x: q.x, y: q.y, s: this.R * .035 * d.s, life: 1 });
+        if (n < 3) Snd.tone(900 + Math.random() * 700, 500, .05, 'sine', .14, n * .04);
+        n++; return false;
+      }
+      return true;
+    });
+    if (n) buzz(6);
+  },
+  scatterBeads(th, n) {
+    const pt = this.pointAt(th);
+    for (let j = 0; j < n; j++) {
+      const a = th + (Math.random() - .5) * 1.4, sp = (2 + Math.random() * 3) * this.R / 100;
+      this.parts.push({ type: 'crumb', round: true, x: pt.x, y: pt.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2, s: this.R * .05, rot: 0, vr: 0,
+        col: ['#FF6F91', '#FFC94D', '#5AC8FA', '#B07CF0'][j % 4], life: 1, rest: false, shape: [] });
+    }
+  },
   spawnDrip(pt, size) {
     this.parts.push({ type: 'drip', x: pt.x, y: pt.y, vy: .5, r: this.R * size, life: 1 });
   },
@@ -759,7 +838,7 @@ const Play = {
       td = Math.min(1, pd / R); p.th = th; p.pd = pd;
     }
     const s = p ? Math.min(0.5, Math.hypot(dx, dy) / R * ph.stretch) : 0, phi = Math.atan2(dy, dx);
-    const breathe = 1 + (tex === 'crunch' || tex === 'rubber' ? .005 : .014) * Math.sin(this.t * 2.2);
+    const breathe = 1 + (tex === 'crunch' || tex === 'rubber' || tex === 'butter' ? .005 : .014) * Math.sin(this.t * 2.2);
     const sq = this.P * ph.squash * (1 - td * 0.6);
     const dentK = this.P * R * ph.dent * (0.35 + td * 0.65) * Math.max(0, 1 - s * 2.2);
     const strand = ph.strand && p && pd > R * .85;
@@ -783,7 +862,7 @@ const Play = {
     if (ph.mem) for (let i = 0; i < N; i++) {
       this.rest[i] += (this.r[i] - this.rest[i]) * ph.mem * (p ? 1 : .2);
       this.rest[i] += (R - this.rest[i]) * ph.recover;
-      this.rest[i] = Math.max(R * .62, Math.min(R * 1.3, this.rest[i]));
+      this.rest[i] = Math.max(R * (ph.memMin || .62), Math.min(R * (ph.memMax || 1.3), this.rest[i]));
     }
     if (tex === 'crunch') {
       if (p && this.t - this.lastBreak > .13) { this.lastBreak = this.t; this.breakAt(th, .55); }
@@ -793,6 +872,19 @@ const Play = {
       if (strand && pd > R * 1.3 && this.t - this.lastDrip > .4) { this.lastDrip = this.t; this.spawnDrip(this.pointAt(th, .95), .045 + Math.random() * .03); Snd.drip(); }
       if (!p && this.t > this.nextDrip) { this.nextDrip = this.t + 2.5 + Math.random() * 3; this.spawnDrip(this.pointAt(Math.PI / 2 + (Math.random() - .5) * .6, .97), .035); }
     }
+    if (tex === 'cloud') {
+      if (!p) ty = this.home.y - R * .14 + Math.sin(this.t * 1.3) * R * .05;
+      if (p && (p.moved > 20 || this.P > .8) && this.t - this.lastFx2 > .1) { this.lastFx2 = this.t; this.spawnFluff(this.pointAt(th + (Math.random() - .5) * .6, 1)); }
+    }
+    if (tex === 'bubble') {
+      if (p) this.popBubbles(p.x, p.y, R * .3);
+      if (p && p.moved > 20 && this.t - this.lastFx2 > .25 && this.deco.length < 20) {
+        this.lastFx2 = this.t; this.deco.push({ rho: .3 + Math.random() * .45, a: th + Math.PI + (Math.random() - .5) * 1.5, s: .6 + Math.random(), ph: Math.random() * TAU });
+        Snd.tone(400, 600, .05, 'sine', .06);
+      }
+      if (!p && this.t > this.nextBubble && this.deco.length < 14) { this.nextBubble = this.t + 1.2; this.deco.push({ rho: Math.random() * .75, a: Math.random() * TAU, s: .6 + Math.random(), ph: Math.random() * TAU }); }
+    }
+    if (tex === 'beads' && p && this.t - this.lastFx2 > .09 && (p.moved > 6 || this.P > .6)) { this.lastFx2 = this.t; Snd.crackle(.45); }
     if (tex === 'rubber' && !p) {
       const g = R * .012;
       c.vx = (c.vx + (tx - c.x) * ph.kc) * ph.dc; c.x += c.vx;
@@ -824,6 +916,8 @@ const Play = {
         q.vy += gp * 1.2; q.y += q.vy;
         if (q.y >= fy - 2) { q.type = 'puddle'; q.y = fy; q.w = q.r; q.life = 1; Snd.drip(); }
       } else if (q.type === 'puddle') { q.w += (q.r * 3.2 - q.w) * .08; q.life -= .006; }
+      else if (q.type === 'fluff') { q.x += q.vx; q.y += q.vy; q.vx *= .99; q.s *= 1.006; q.life -= .009; }
+      else if (q.type === 'ring') { q.s += 1.2; q.life -= .06; }
       else { q.x += q.vx; q.y += q.vy; q.vy += 0.18; q.vx *= .98; q.life -= 0.022; q.rot += 0.05; }
     }
     this.parts = this.parts.filter(q => q.life > 0);
@@ -858,7 +952,7 @@ const Play = {
     ctx.restore();
   },
   drawEars(k) {
-    const kind = this.kind, col = k.color, inner = 'rgba(255,255,255,.55)';
+    const R0 = this.R, kind = this.kind, col = k.color, inner = 'rgba(255,255,255,.55)';
     const ell = (ctx, x, y, rx, ry, f) => { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, TAU); ctx.fillStyle = f; ctx.fill(); };
     if (kind === 'rabbit') [[-1.93, -0.14], [-1.21, 0.14]].forEach(([a, e]) => this.ear(a, e, (ctx, R) => { ctx.globalAlpha = .85; ell(ctx, 0, -R * .4, R * .2, R * .48, col); ell(ctx, 0, -R * .4, R * .09, R * .32, inner); ctx.globalAlpha = 1; }));
     if (kind === 'cat') [[-2.2, -0.25], [-0.94, 0.25]].forEach(([a, e]) => this.ear(a, e, (ctx, R) => {
@@ -869,6 +963,21 @@ const Play = {
       ctx.fillStyle = col;
       ctx.beginPath(); ctx.moveTo(0, R * .1); ctx.bezierCurveTo(-R * .2, -R * .2, -R * .1, -R * .4, 0, -R * .4); ctx.bezierCurveTo(R * .1, -R * .4, R * .14, -R * .2, 0, R * .1); ctx.fill();
       ctx.beginPath(); ctx.moveTo(0, R * .1); ctx.bezierCurveTo(R * .15, -R * .14, R * .32, -R * .2, R * .34, -R * .1); ctx.bezierCurveTo(R * .34, 0, R * .2, R * .05, 0, R * .1); ctx.fill(); });
+    const dk = mix(col, k.dark, .45);
+    if (kind === 'sheep') {
+      [[-2.9, -.3], [-0.24, .3]].forEach(([a, e]) => this.ear(a, e, (ctx, R) => { ell(ctx, 0, -R * .14, R * .1, R * .22, dk); }));
+      this.ear(-Math.PI / 2, 0, (ctx, R) => {
+        ctx.lineWidth = R * .03; ctx.strokeStyle = rgba(k.dark, .4);
+        [[-.2, -.1, .16], [.2, -.1, .16], [0, -.2, .18]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x * R, y * R, r * R, 0, TAU); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke(); }); });
+    }
+    if (kind === 'whale') this.ear(-Math.PI / 2, Math.sin(this.t * 3) * .12, (ctx, R) => {
+      const h = 1 + Math.sin(this.t * 4) * .1;
+      ctx.strokeStyle = '#5CC4DD'; ctx.fillStyle = '#5CC4DD'; ctx.lineWidth = R * .06; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, R * .05); ctx.lineTo(0, -R * .32 * h);
+      ctx.moveTo(0, -R * .3 * h); ctx.quadraticCurveTo(-R * .12, -R * .5 * h, -R * .3, -R * .34 * h);
+      ctx.moveTo(0, -R * .3 * h); ctx.quadraticCurveTo(R * .12, -R * .5 * h, R * .3, -R * .34 * h); ctx.stroke();
+      [-1, 1].forEach(sd => { ctx.beginPath(); ctx.arc(sd * R * .34, -R * .26 * h, R * .045, 0, TAU); ctx.fill(); }); });
+    if (kind === 'frog') [-2.05, -1.09].forEach(a => { const q = this.pointAt(a, 1); ell(this.ctx, q.x, q.y, R0 * .25, R0 * .25, col); });
     if (kind === 'unicorn') this.ear(-Math.PI / 2, 0, (ctx, R) => {
       const g = ctx.createLinearGradient(0, -R * .65, 0, R * .1); g.addColorStop(0, '#FFE58A'); g.addColorStop(1, '#FFB800');
       ctx.beginPath(); ctx.moveTo(-R * .2, R * .12); ctx.lineTo(0, -R * .66); ctx.lineTo(R * .2, R * .12); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
@@ -882,14 +991,41 @@ const Play = {
     if (tex === 'jelly') { g.addColorStop(0, rgba('#FFFFFF', .75)); g.addColorStop(.45, rgba(k.color, .72)); g.addColorStop(1, rgba(k.dark, .9)); }
     else if (tex === 'rubber') { g.addColorStop(0, mix(k.color, '#FFFFFF', .35)); g.addColorStop(.5, k.color); g.addColorStop(1, mix(k.dark, '#000000', .1)); }
     else if (tex === 'mochi') { g.addColorStop(0, mix(k.color, '#FFFFFF', .75)); g.addColorStop(.65, mix(k.color, '#FFFFFF', .25)); g.addColorStop(1, mix(k.color, k.dark, .4)); }
+    else if (tex === 'butter') { g.addColorStop(0, mix(k.color, '#FFFFFF', .5)); g.addColorStop(.6, mix(k.color, '#FFFFFF', .12)); g.addColorStop(1, mix(k.color, k.dark, .35)); }
+    else if (tex === 'cloud') { g.addColorStop(0, '#FFFFFF'); g.addColorStop(.6, k.color); g.addColorStop(1, mix(k.color, k.dark, .45)); }
+    else if (tex === 'bubble') { g.addColorStop(0, rgba('#FFFFFF', .7)); g.addColorStop(.5, rgba(k.color, .5)); g.addColorStop(1, rgba(k.dark, .8)); }
+    else if (tex === 'beads') { g.addColorStop(0, mix(k.color, '#FFFFFF', .45)); g.addColorStop(.6, k.color); g.addColorStop(1, k.dark); }
     else if (tex === 'crunch') { g.addColorStop(0, mix(k.color, '#FFFFFF', .3)); g.addColorStop(.7, k.color); g.addColorStop(1, mix(k.color, k.dark, .7)); }
     else { g.addColorStop(0, mix(k.color, '#FFFFFF', .5)); g.addColorStop(.5, k.color); g.addColorStop(1, mix(k.dark, '#4A2B3A', .2)); }
+    if (tex === 'cloud') {
+      ctx.fillStyle = mix(k.color, '#FFFFFF', .35);
+      for (let i = 0; i < 28; i++) { const a = i / 28 * TAU, q = this.pointAt(a, .97); ctx.beginPath(); ctx.arc(q.x, q.y, this.R * (.13 + .04 * Math.sin(i * 5.1)), 0, TAU); ctx.fill(); }
+    }
     this.blob(1, rough); ctx.fillStyle = g; ctx.fill();
     if (rough) { this.blob(1, true); ctx.strokeStyle = rgba(k.dark, .55); ctx.lineWidth = 1.5; ctx.stroke(); }
 
     ctx.save();
     this.blob(1, rough); ctx.clip();
-    if (tex !== 'jelly') { this.blob(); ctx.lineWidth = R * .18; ctx.strokeStyle = rgba(k.dark, tex === 'mochi' ? .08 : tex === 'rubber' ? .25 : .18); ctx.stroke(); }
+    if (tex === 'butter') {
+      ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = R * .025;
+      [.78, .58, .38].forEach(sc => { this.blob(sc); ctx.stroke(); });
+    }
+    if (tex === 'cloud') {
+      for (const d of this.deco) { const q = this.local(d.rho, d.a + Math.sin(t * .3 + d.ph) * .1); const cg = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, R * .25 * d.s); cg.addColorStop(0, 'rgba(255,255,255,.7)'); cg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = cg; ctx.fillRect(q.x - R * .5, q.y - R * .5, R, R); }
+    }
+    if (tex === 'bubble') {
+      for (const d of this.deco) {
+        const q = this.local(d.rho, d.a + Math.sin(t * .5 + d.ph) * .05), br = R * .045 * d.s;
+        ctx.beginPath(); ctx.arc(q.x, q.y, br, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.beginPath(); ctx.arc(q.x - br * .35, q.y - br * .35, br * .28, 0, TAU); ctx.fillStyle = '#fff'; ctx.fill();
+      }
+      const ig = ctx.createLinearGradient(c.x - R, c.y - R, c.x + R, c.y + R);
+      ig.addColorStop(0, 'rgba(255,158,187,.7)'); ig.addColorStop(.5, 'rgba(255,224,102,.6)'); ig.addColorStop(1, 'rgba(142,221,196,.7)');
+      this.blob(.96); ctx.strokeStyle = ig; ctx.lineWidth = R * .05; ctx.stroke();
+    }
+    if (tex === 'beads') this.drawBeads(false);
+    if (tex !== 'jelly' && tex !== 'bubble') { this.blob(); ctx.lineWidth = R * .18; ctx.strokeStyle = rgba(k.dark, tex === 'mochi' ? .08 : tex === 'rubber' ? .25 : .18); ctx.stroke(); }
     if (tex === 'jelly') {
       // 젤리 속 빛 + 안쪽 테두리 + 관성으로 흔들리는 기포
       const sg = ctx.createRadialGradient(c.x + R * .2, c.y + R * .55, 0, c.x + R * .2, c.y + R * .55, R * .9);
@@ -945,13 +1081,14 @@ const Play = {
     }
     ctx.restore();
 
+    if (tex === 'beads') this.drawBeads(true);
     // 하이라이트
     const hp = this.local(.55, -2.3), hs = Math.min(1.4, this.radiusAt(-2.3) / R);
     ctx.save(); ctx.translate(hp.x, hp.y); ctx.rotate(-.6);
-    if (tex === 'rubber' || tex === 'slime') {
+    if (tex === 'rubber' || tex === 'slime' || tex === 'bubble') {
       ctx.beginPath(); ctx.ellipse(0, 0, R * .3 * hs, R * .15 * hs, 0, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fill();
       ctx.beginPath(); ctx.arc(R * .38, R * .02, R * .05, 0, TAU); ctx.fill();
-    } else if (tex === 'mochi') {
+    } else if (tex === 'mochi' || tex === 'butter' || tex === 'cloud') {
       const hg = ctx.createRadialGradient(0, 0, 0, 0, 0, R * .4 * hs); hg.addColorStop(0, 'rgba(255,255,255,.65)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(0, 0, R * .45 * hs, R * .3 * hs, 0, 0, TAU); ctx.fill();
     } else if (tex === 'jelly') {
@@ -961,6 +1098,26 @@ const Play = {
       ctx.beginPath(); ctx.ellipse(0, 0, R * .22 * hs, R * .1 * hs, 0, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill();
     }
     ctx.restore();
+  },
+  drawDogEars(k) {
+    const dk = mix(k.color, k.dark, .6);
+    [[-2.55, -1.64], [-0.59, 1.64]].forEach(([a, e]) => this.ear(a, e + Math.sin(this.t * 2) * .05, (ctx, R) => {
+      ctx.beginPath(); ctx.ellipse(0, -R * .3, R * .17, R * .34, 0, 0, TAU); ctx.fillStyle = dk; ctx.fill(); }));
+  },
+  drawBeads(edge) {
+    const ctx = this.ctx, R = this.R, p = this.ptr;
+    for (const d of this.deco) {
+      if (edge !== (d.rho > .86)) continue;
+      let q = this.local(d.rho, d.a);
+      if (p) {
+        const dx = q.x - p.x, dy = q.y - p.y, dd = Math.hypot(dx, dy) || 1, push = R * .14 * this.P * Math.exp(-(dd * dd) / (2 * (R * .35) ** 2));
+        q = { x: q.x + dx / dd * push, y: q.y + dy / dd * push };
+      }
+      const br = R * .055 * (.7 + d.s * .3);
+      ctx.beginPath(); ctx.arc(q.x, q.y, br, 0, TAU); ctx.fillStyle = d.col; ctx.fill();
+      ctx.strokeStyle = 'rgba(74,43,58,.12)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(q.x - br * .3, q.y - br * .35, br * .3, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill();
+    }
   },
   draw() {
     const ctx = this.ctx, R = this.R, c = this.c, k = this.K, tex = k.tex, t = this.t;
@@ -983,6 +1140,7 @@ const Play = {
     }
     this.drawEars(k);
     this.drawBody(k);
+    if (this.kind === 'dog') this.drawDogEars(k);
 
     // 얼굴
     const sx = wR / R, sy = hR / R;
@@ -994,8 +1152,9 @@ const Play = {
     const blinking = t > this.blinkAt;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.strokeStyle = '#4A2B3A'; ctx.lineWidth = R * .04;
+    const frogEyes = this.kind === 'frog' ? [this.pointAt(-2.05, 1), this.pointAt(-1.09, 1)] : null;
     [-1, 1].forEach(side => {
-      const x = fx + side * ex, y = fy2;
+      const x = frogEyes ? frogEyes[side < 0 ? 0 : 1].x : fx + side * ex, y = frogEyes ? frogEyes[side < 0 ? 0 : 1].y : fy2;
       if (pressed) { ctx.beginPath(); ctx.moveTo(x - side * er, y - er); ctx.lineTo(x + side * er * .7, y); ctx.lineTo(x - side * er, y + er); ctx.stroke(); }
       else if (blinking) { ctx.beginPath(); ctx.arc(x, y - er * .3, er, .2 * Math.PI, .8 * Math.PI); ctx.stroke(); }
       else {
@@ -1008,6 +1167,8 @@ const Play = {
     const my = fy2 + R * .17;
     if (this.kind === 'chick') {
       ctx.beginPath(); ctx.moveTo(fx - R * .1, my - R * .04); ctx.lineTo(fx + R * .1, my - R * .04); ctx.lineTo(fx, my + (pressed ? R * .12 : R * .08)); ctx.closePath(); ctx.fillStyle = '#F59F00'; ctx.fill();
+    } else if (this.kind === 'frog' && !pressed) {
+      ctx.lineWidth = R * .04; ctx.beginPath(); ctx.moveTo(fx - R * .26, my - R * .04); ctx.quadraticCurveTo(fx, my + R * .16, fx + R * .26, my - R * .04); ctx.stroke();
     } else if (pressed) {
       ctx.beginPath(); ctx.ellipse(fx, my + R * .02, R * .06, R * .075, 0, 0, TAU); ctx.fillStyle = '#8A2B4A'; ctx.fill();
     } else {
@@ -1019,7 +1180,15 @@ const Play = {
     for (const q of this.parts) {
       if (q.type === 'puddle') continue;
       ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, q.life * (q.type === 'crumb' ? 2 : 1))); ctx.translate(q.x, q.y);
-      if (q.type === 'drip') {
+      if (q.type === 'fluff') {
+        ctx.fillStyle = 'rgba(255,255,255,.95)';
+        [[0, 0, 1], [-.7, .2, .7], [.7, .25, .75]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x * q.s, y * q.s, r * q.s, 0, TAU); ctx.fill(); });
+      } else if (q.type === 'ring') {
+        ctx.beginPath(); ctx.arc(0, 0, q.s, 0, TAU); ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 2; ctx.stroke();
+      } else if (q.type === 'crumb' && q.round) {
+        ctx.beginPath(); ctx.arc(0, 0, q.s, 0, TAU); ctx.fillStyle = q.col; ctx.fill();
+        ctx.beginPath(); ctx.arc(-q.s * .3, -q.s * .35, q.s * .3, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill();
+      } else if (q.type === 'drip') {
         const len = Math.min(q.r * 3.5, q.r + q.vy * 2.5);
         ctx.beginPath(); ctx.arc(0, 0, q.r, 0, Math.PI); ctx.quadraticCurveTo(-q.r, -len * .4, 0, -len - q.r * .3); ctx.quadraticCurveTo(q.r, -len * .4, q.r, 0); ctx.fillStyle = k.color; ctx.fill();
         ctx.beginPath(); ctx.arc(-q.r * .35, -q.r * .2, q.r * .25, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fill();
